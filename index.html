@@ -26,7 +26,7 @@ body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg
 .vp-btn.active{background:var(--sb);color:#fff}
 .data-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;padding:8px 12px;background:var(--sf);border:1px solid var(--bd);border-radius:10px}
 .mobnav{display:none}
-.stage.vp-mobile .mobnav,.stage.vp-tablet .mobnav{display:grid;grid-template-columns:repeat(4,1fr);background:var(--sb);border-radius:10px;padding:5px;margin-top:16px}
+.stage.vp-mobile .mobnav,.stage.vp-tablet .mobnav{display:grid;grid-template-columns:repeat(3,1fr);background:var(--sb);border-radius:10px;padding:5px;margin-top:16px}
 .stage.vp-mobile .mobnav button,.stage.vp-tablet .mobnav button{border:0;background:0;color:var(--sbt);font-size:.72rem;font-weight:600;padding:6px 2px;border-radius:7px;cursor:pointer}
 .stage.vp-mobile .mobnav button.active,.stage.vp-tablet .mobnav button.active{background:var(--sba);color:#fff}
 
@@ -54,7 +54,7 @@ body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg
   .stat .lbl{font-size:.6rem;letter-spacing:.03em}
   .stat .val{font-size:1.05rem;margin-top:2px}
   .stat .muted{font-size:.66rem;line-height:1.25;margin-top:2px}
-  .mobnav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--sb);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px}
+  .mobnav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--sb);display:grid;grid-template-columns:repeat(3,1fr);padding:6px 4px}
   .mobnav button{border:0;background:0;color:var(--sbt);font-size:.72rem;font-weight:600;padding:6px 2px;border-radius:8px;cursor:pointer}
   .mobnav button.active{color:#fff;background:var(--sba)}
   body{padding-bottom:64px}
@@ -100,6 +100,9 @@ textarea{min-height:64px;resize:vertical}
 .vin-box{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:6px 10px;background:var(--sf);border:1px solid var(--bd);border-radius:8px;font-size:.82rem}
 .vin-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.04em;user-select:all}
 .doc-img{width:100%;height:210px;border-radius:10px;border:1px solid var(--bd);margin-top:10px;display:block;object-fit:cover;background:var(--sfs);cursor:pointer}
+.doc-img-sm{width:100%;height:145px;border-radius:9px;border:1px solid var(--bd);margin-top:8px;display:block;object-fit:cover;background:var(--sfs);cursor:pointer}
+.doc-mini-row{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:4px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--sfs)}
+.doc-mini-thumb{width:46px;height:46px;border-radius:6px;object-fit:cover;border:1px solid var(--bd);display:block;cursor:pointer}
 .doc-img-full{max-width:100%;max-height:72vh;border-radius:10px;display:block;margin:0 auto;object-fit:contain}
 .modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:80}
 .modal{width:100%;max-width:410px;background:#fff;border-radius:16px;padding:20px;box-shadow:0 20px 45px rgba(0,0,0,.22)}
@@ -120,7 +123,6 @@ textarea{min-height:64px;resize:vertical}
       <nav class="snav">
         <button class="sbtn active" type="button" data-sec="panel">Panel</button>
         <button class="sbtn" type="button" data-sec="coches">Coches</button>
-        <button class="sbtn" type="button" data-sec="avisos">Avisos</button>
         <button class="sbtn" type="button" data-sec="materiales">Piezas utilizadas</button>
       </nav>
     </div>
@@ -149,11 +151,11 @@ textarea{min-height:64px;resize:vertical}
       <main>
         <section id="sec-panel">
           <div class="head">
-            <div><div class="lbl">PANEL</div><h1 class="h1">Tu garaje, al día</h1><div class="sub">Mantenimientos, averías y avisos de tus coches en un solo sitio.</div></div>
+            <div><div class="lbl">PANEL</div><h1 class="h1">Tu garaje, al día</h1><div class="sub">Mantenimientos, averías y trámites de tus coches en un solo sitio.</div></div>
             <div class="acts"><button id="btnPanelAdd" class="btn-o" type="button">+ Añadir coche</button></div>
           </div>
           <div class="sec"><div class="flex"><div class="stitle">Tus coches</div><button id="goCarsLink" class="btn-l" style="padding:4px 9px;font-size:.76rem" type="button">Gestionar</button></div><div id="pCarsGrid" class="g2"></div></div>
-          <div id="panelAttentionSec" class="sec"><div class="flex"><div class="stitle">Requiere tu atención</div><button id="goAlertsLink" class="btn-l" style="padding:4px 9px;font-size:.76rem" type="button">Ver todos</button></div><div id="pAttBox"></div></div>
+          <div id="panelAttentionSec" class="sec"><div class="flex"><div class="stitle">Requiere tu atención</div><button id="goAlertsLink" class="btn-l" style="padding:4px 9px;font-size:.76rem" type="button">Ver trámites</button></div><div id="pAttBox"></div></div>
         </section>
 
         <section id="sec-coches" class="hidden">
@@ -194,7 +196,7 @@ textarea{min-height:64px;resize:vertical}
                   </div>
                 </div>
                 <div class="acts">
-                  <button id="openCarPhotoBtn" class="btn-o" type="button">+ Foto del coche / pieza</button>
+                  <button id="openCarPhotoBtn" class="btn-o" type="button">+ Foto del coche</button>
                   <button id="openKmModalBtn" class="btn-l" style="background:#18181b;color:#fff;border-color:#18181b" type="button">Actualizar km</button>
                   <button id="addCarBtn" class="btn-l" type="button">+ Coche</button>
                   <button id="editCarBtn" class="btn-l" type="button">Editar</button>
@@ -218,17 +220,16 @@ textarea{min-height:64px;resize:vertical}
 
             <div id="carPhotoFormCard" class="panel hidden">
               <div class="flex" style="margin-bottom:10px">
-                <strong>Añadir foto del coche o pieza</strong>
+                <strong>Añadir foto del coche</strong>
                 <button id="cancelCarPhotoBtn" class="btn-l" type="button">Cancelar</button>
               </div>
               <form id="carPhotoForm">
                 <div class="g3">
-                  <div class="field"><label>Título / Pieza / Zona *</label><input id="cpTitle" required placeholder="Ej. Pieza 0000, Zona delantera..." /></div>
-                  <div class="field"><label>Categoría</label><select id="cpCat"><option>Pieza / Avería</option><option>Mantenimiento</option><option>Ruedas</option><option>Estado general</option></select></div>
+                  <div class="field"><label>Título / Zona *</label><input id="cpTitle" required placeholder="Ej. Frontal, Lateral, Interior..." /></div>
+                  <div class="field"><label>Categoría</label><select id="cpCat"><option>Estado general</option><option>Ruedas</option><option>Mantenimiento</option><option>Carrocería</option></select></div>
                   <div class="field"><label>Hacer foto o elegir de fotos *</label><input id="cpPhotoInp" type="file" accept="image/*" required /></div>
                 </div>
-                <div class="field" style="margin-top:8px"><label>Nota / Recordatorio</label><input id="cpNote" placeholder="Nota o referencia..." /></div>
-                <div class="muted" style="margin-top:6px;font-size:.76rem">Se comprime automáticamente a máx. 960 px para ahorrar memoria.</div>
+                <div class="field" style="margin-top:8px"><label>Nota</label><input id="cpNote" placeholder="Nota opcional..." /></div>
                 <div style="margin-top:10px"><button class="btn-o" type="submit">Guardar foto</button></div>
               </form>
             </div>
@@ -238,8 +239,7 @@ textarea{min-height:64px;resize:vertical}
               <button class="tbtn" type="button" data-sub="mantenimiento">Mantenimiento</button>
               <button class="tbtn" type="button" data-sub="averias">Averías</button>
               <button class="tbtn" type="button" data-sub="ruedas">Ruedas</button>
-              <button class="tbtn" type="button" data-sub="avisos">Avisos</button>
-              <button class="tbtn" type="button" data-sub="documentacion">Documentación</button>
+              <button class="tbtn" type="button" data-sub="avisos">Trámites</button>
             </div>
 
             <div id="sub-resumen">
@@ -259,14 +259,14 @@ textarea{min-height:64px;resize:vertical}
                 </div>
                 <div class="stat"><div class="lbl">GASTO TOTAL</div><div id="kSpend" class="val">0 EUR</div></div>
               </div>
-              <div class="sec">
+              <div id="carPhotosSec" class="sec hidden">
                 <div class="flex" style="margin-bottom:8px">
-                  <div class="stitle" style="margin:0">Fotos del coche y piezas</div>
-                  <button id="qCarPhotoBtn" class="btn-l" style="padding:4px 9px;font-size:.76rem" type="button">+ Añadir foto</button>
+                  <div class="stitle" style="margin:0">Fotos del coche</div>
+                  <button id="qCarPhotoBtn" class="btn-l" style="padding:4px 9px;font-size:.76rem" type="button">+ Foto del coche</button>
                 </div>
                 <div id="rCarPhotos" class="g2"></div>
               </div>
-              <div class="sec"><div class="stitle">Avisos</div><div id="rAlerts"></div></div>
+              <div class="sec"><div class="stitle">Avisos activos</div><div id="rAlerts"></div></div>
               <div class="sec"><div class="stitle">Seguro e ITV</div><div class="sub" style="margin-bottom:8px">El seguro avisa con 2 meses de antelación para cambiar de compañía a tiempo.</div><div id="rDocs" class="g2"></div></div>
             </div>
 
@@ -313,6 +313,14 @@ textarea{min-height:64px;resize:vertical}
                   <div class="field"><label>Km reales del cambio *</label><input id="lKm" type="number" min="0" required /></div>
                   <div class="field"><label>Taller</label><input id="lTaller" placeholder="Taller / Garage" /></div>
                   <div class="field"><label>Mano de obra (EUR)</label><input id="lMano" type="number" min="0" step="0.01" value="0" /></div>
+                  <div class="field"><label>Foto del documento (opcional)</label><input id="lPhotoInp" type="file" accept="image/*" /></div>
+                </div>
+                <div id="lPhotoPreviewBox" class="hidden">
+                  <div class="doc-mini-row">
+                    <img id="lPhotoPreviewImg" src="" alt="Documento" class="doc-mini-thumb" />
+                    <span class="muted" style="font-size:.76rem">Documento listo</span>
+                    <button id="clearLogPhotoBtn" class="btn-del" style="padding:3px 8px;font-size:.74rem" type="button">Quitar</button>
+                  </div>
                 </div>
                 <div class="field" style="margin-top:8px"><label>Concepto *</label><input id="lDesc" required placeholder="Concepto del registro" /></div>
                 <div id="brkExtra" class="g2 hidden" style="margin-top:8px">
@@ -355,17 +363,25 @@ textarea{min-height:64px;resize:vertical}
 
             <div id="sub-avisos" class="hidden">
               <div class="flex" style="margin-bottom:10px">
-                <div><div class="stitle" style="margin:0">Avisos del coche</div><div class="sub" style="margin:0">Seguro con 2 meses de antelación; marca Hecho cuando no quieras verlo más.</div></div>
-                <button id="addAlertBtn" class="btn-o" type="button">+ Nuevo aviso</button>
+                <div><div class="stitle" style="margin:0">Trámites del coche</div><div class="sub" style="margin:0">Si pones fecha avisa al acercarse (seguro con 2 meses); si no pones fecha no salta aviso. Foto opcional.</div></div>
+                <button id="addAlertBtn" class="btn-o" type="button">+ Nuevo trámite</button>
               </div>
               <div id="alertCard" class="panel hidden">
                 <form id="alertForm"><input type="hidden" id="aId" />
                   <div class="g3">
-                    <div class="field"><label>Concepto *</label><input id="aNom" required placeholder="Ej. ITV / Seguro" /></div>
+                    <div class="field"><label>Concepto *</label><input id="aNom" required placeholder="Ej. ITV / Seguro / Impuesto / Ficha" /></div>
                     <div class="field"><label>Tipo</label><select id="aTip"><option>Seguro</option><option>ITV</option><option>Impuesto</option><option>Otro</option></select></div>
-                    <div class="field"><label>Fecha vencimiento</label><input id="aFec" type="date" /></div>
+                    <div class="field"><label>Fecha vencimiento (opcional)</label><input id="aFec" type="date" /></div>
                     <div class="field"><label>Coste (EUR)</label><input id="aCos" type="number" min="0" step="0.01" placeholder="0" /></div>
                     <div class="field"><label>Nota</label><input id="aNot" placeholder="Opcional" /></div>
+                    <div class="field"><label>Foto del documento (opcional)</label><input id="aPhotoInp" type="file" accept="image/*" /></div>
+                  </div>
+                  <div id="aPhotoPreviewBox" class="hidden">
+                    <div class="doc-mini-row">
+                      <img id="aPhotoPreviewImg" src="" alt="Documento" class="doc-mini-thumb" />
+                      <span class="muted" style="font-size:.76rem">Documento listo</span>
+                      <button id="clearAlertPhotoBtn" class="btn-del" style="padding:3px 8px;font-size:.74rem" type="button">Quitar</button>
+                    </div>
                   </div>
                   <div class="acts" style="margin-top:10px"><button class="btn-o" type="submit">Guardar</button><button id="cancelAlertBtn" class="btn-l" type="button">Cancelar</button></div>
                 </form>
@@ -373,36 +389,9 @@ textarea{min-height:64px;resize:vertical}
               <div id="aList" class="g2"></div>
               <div class="sec" style="margin-top:18px"><div class="stitle">Ya hechos</div><div id="aDone"></div></div>
             </div>
-
-            <div id="sub-documentacion" class="hidden">
-              <div class="flex" style="margin-bottom:10px">
-                <div>
-                  <div class="stitle" style="margin:0">Documentación del vehículo</div>
-                  <div class="sub" style="margin:0">Haz una foto o elige una de tus fotos del móvil para ficha técnica, seguro, ITV u otros documentos.</div>
-                </div>
-                <button id="addDocBtn" class="btn-o" type="button">+ Añadir documento</button>
-              </div>
-
-              <div id="docFormCard" class="panel hidden">
-                <div class="flex" style="margin-bottom:10px"><strong>Nuevo documento con foto</strong><button id="cancelDocBtn" class="btn-l" type="button">Cancelar</button></div>
-                <form id="docForm">
-                  <div class="g3">
-                    <div class="field"><label>Nombre del documento *</label><input id="dTitle" required placeholder="Ej. Ficha técnica, Seguro..." /></div>
-                    <div class="field"><label>Tipo</label><select id="dType"><option>Ficha técnica</option><option>Seguro</option><option>ITV</option><option>Otro</option></select></div>
-                    <div class="field"><label>Hacer foto o elegir de fotos *</label><input id="dPhotoInp" type="file" accept="image/*" required /></div>
-                  </div>
-                  <div class="field" style="margin-top:8px"><label>Nota</label><input id="dNote" placeholder="Opcional" /></div>
-                  <div class="muted" style="margin-top:6px;font-size:.76rem">Se comprime automáticamente a máx. 960 px para ahorrar memoria.</div>
-                  <div style="margin-top:10px"><button class="btn-o" type="submit">Guardar documento</button></div>
-                </form>
-              </div>
-
-              <div id="docsGalleryBox" class="g2"></div>
-            </div>
           </div>
         </section>
 
-        <section id="sec-avisos" class="hidden"><h1 class="h1" style="margin-bottom:12px">Todos los avisos</h1><div id="gAlerts"></div></section>
         <section id="sec-materiales" class="hidden">
           <div class="head">
             <div>
@@ -423,7 +412,6 @@ textarea{min-height:64px;resize:vertical}
       <nav class="mobnav">
         <button class="active" type="button" data-sec="panel">Panel</button>
         <button type="button" data-sec="coches">Coches</button>
-        <button type="button" data-sec="avisos">Avisos</button>
         <button type="button" data-sec="materiales">Piezas</button>
       </nav>
     </div>
@@ -486,11 +474,11 @@ textarea{min-height:64px;resize:vertical}
 
 <script>
 (function(){
-const KEY="garaje_v16", TRIAL_DAYS=15, MAX_CARS_TRIAL=2;
+const KEY="garaje_v19", TRIAL_DAYS=15, MAX_CARS_TRIAL=2;
 const today=()=>new Date().toISOString().slice(0,10);
 function addMo(iso,m){const b=iso?new Date(iso+"T00:00:00"):new Date();const d=new Date(b.getFullYear(),b.getMonth()+m,b.getDate());return d.toISOString().slice(0,10);}
 function defDb(){return{activeId:"",cars:[],trialStart:today(),trialNoticeShown:false};}
-let db=(()=>{try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&Array.isArray(r.cars)){if(!r.trialStart)r.trialStart=today();return r;}return defDb();}catch(e){return defDb();}})();
+let db=(()=>{try{const r=JSON.parse(localStorage.getItem(KEY))||JSON.parse(localStorage.getItem("garaje_v18"))||JSON.parse(localStorage.getItem("garaje_v17"))||JSON.parse(localStorage.getItem("garaje_v16"));if(r&&Array.isArray(r.cars)){if(!r.trialStart)r.trialStart=today();return r;}return defDb();}catch(e){return defDb();}})();
 const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const eur=n=>Number(n||0).toLocaleString("es-ES",{maximumFractionDigits:2})+" EUR";
 const kmf=n=>Number(n||0).toLocaleString("es-ES")+" km";
@@ -510,6 +498,34 @@ const numVal=(v,fb=0)=>{
   const n=Number(s);
   return Number.isFinite(n)?n:fb;
 };
+
+let draftAlertPhoto="";
+function setAlertPhotoDraft(src){
+  draftAlertPhoto=src||"";
+  const box=document.getElementById("aPhotoPreviewBox");
+  const img=document.getElementById("aPhotoPreviewImg");
+  if(draftAlertPhoto){
+    img.src=draftAlertPhoto;
+    box.classList.remove("hidden");
+  }else{
+    img.src="";
+    box.classList.add("hidden");
+  }
+}
+
+let draftLogPhoto="";
+function setLogPhotoDraft(src){
+  draftLogPhoto=src||"";
+  const box=document.getElementById("lPhotoPreviewBox");
+  const img=document.getElementById("lPhotoPreviewImg");
+  if(draftLogPhoto){
+    img.src=draftLogPhoto;
+    box.classList.remove("hidden");
+  }else{
+    img.src="";
+    box.classList.add("hidden");
+  }
+}
 
 let infoModalOnClose=null;
 function showNoticeModal({title="Aviso",tag="INFORMACIÓN",main="",sub="",btnText="Entendido",onClose=null}){
@@ -658,6 +674,7 @@ function save(){
 }
 
 function openPhotoModal(title,sub,src,note=""){
+  if(!src)return;
   document.getElementById("photoModalTitle").textContent=title||"Foto";
   document.getElementById("photoModalSub").textContent=sub||"";
   document.getElementById("photoModalImg").src=src;
@@ -695,17 +712,18 @@ function processImageFile(file,maxW,quality,onReady){
 
 function evalAviso(a){
   const now=new Date();now.setHours(0,0,0,0);
-  let lv="ok",lbl="AL DÍA",txt="Sin fecha de vencimiento",pct=20;
-  const leadDays=a.tipo==="Seguro"?60:30;
-  if(a.fecha){
-    const d=Math.ceil((new Date(a.fecha+"T00:00:00")-now)/864e5);
-    if(d<0){lv="bad";lbl="VENCIDO";txt="Vencido hace "+Math.abs(d)+" días";pct=100;}
-    else if(d<=leadDays){
-      lv="warn";lbl=a.tipo==="Seguro"?"CAMBIO SEGURO":"PRÓXIMO";
-      txt=(d===0?"Vence hoy":"Faltan "+d+" días")+(a.tipo==="Seguro"?" · Avisa antes del último mes para no renovar":"");
-      pct=80;
-    }else{txt="Faltan "+Math.max(1,Math.round(d/30))+" meses";pct=25;}
+  if(!a.fecha){
+    return{lv:"ok",lbl:"SIN FECHA",txt:"Sin fecha · No genera aviso",pct:0};
   }
+  let lv="ok",lbl="AL DÍA",txt="",pct=25;
+  const leadDays=a.tipo==="Seguro"?60:30;
+  const d=Math.ceil((new Date(a.fecha+"T00:00:00")-now)/864e5);
+  if(d<0){lv="bad";lbl="VENCIDO";txt="Vencido hace "+Math.abs(d)+" días";pct=100;}
+  else if(d<=leadDays){
+    lv="warn";lbl=a.tipo==="Seguro"?"CAMBIO SEGURO":"PRÓXIMO";
+    txt=(d===0?"Vence hoy":"Faltan "+d+" días")+(a.tipo==="Seguro"?" · Avisa antes del último mes para no renovar":"");
+    pct=80;
+  }else{txt="Faltan "+Math.max(1,Math.round(d/30))+" meses";pct=25;}
   return{lv,lbl,txt,pct};
 }
 
@@ -723,7 +741,11 @@ function calcTask(t,curKm){
 
 function activeAlerts(c){
   const out=[];
-  (c.avisos||[]).forEach(a=>{const e=evalAviso(a);if(e.lv!=="ok")out.push({car:c,a,target:"avisos",title:a.nombre||a.tipo,lv:e.lv,txt:e.txt});});
+  (c.avisos||[]).forEach(a=>{
+    if(!a.fecha)return;
+    const e=evalAviso(a);
+    if(e.lv!=="ok")out.push({car:c,a,target:"avisos",title:a.nombre||a.tipo,lv:e.lv,txt:e.txt});
+  });
   (c.planTasks||[]).forEach(p=>{const s=calcTask(p,c.km);if(s.lv!=="ok")out.push({car:c,task:p,target:"mantenimiento",title:p.nombre+" (Plan)",lv:s.lv,txt:s.txt});});
   return out;
 }
@@ -748,11 +770,11 @@ const lCost=l=>(l.parts||[]).reduce((s,p)=>s+(Number(p.cantidad)||0)*(Number(p.p
 const cSpend=c=>(c.logs||[]).reduce((s,l)=>s+lCost(l),0)+(c.planTasks||[]).reduce((s,p)=>s+(p.current?lCost(p.current):0),0)+(c.tires||[]).reduce((s,t)=>s+Number(t.coste||0),0)+(c.hechos||[]).reduce((s,h)=>s+Number(h.coste||0),0);
 
 function setSec(s){
-  ["panel","coches","avisos","materiales"].forEach(k=>document.getElementById("sec-"+k).classList.toggle("hidden",k!==s));
+  ["panel","coches","materiales"].forEach(k=>document.getElementById("sec-"+k).classList.toggle("hidden",k!==s));
   document.querySelectorAll(".sbtn,.mobnav button").forEach(b=>b.classList.toggle("active",b.dataset.sec===s));
 }
 function setSub(t){
-  ["resumen","mantenimiento","averias","ruedas","avisos","documentacion"].forEach(k=>document.getElementById("sub-"+k).classList.toggle("hidden",k!==t));
+  ["resumen","mantenimiento","averias","ruedas","avisos"].forEach(k=>document.getElementById("sub-"+k).classList.toggle("hidden",k!==t));
   document.querySelectorAll(".tbtn").forEach(b=>b.classList.toggle("active",b.dataset.sub===t));
   if(t!=="mantenimiento"&&t!=="averias")document.getElementById("logCard").classList.add("hidden");
 }
@@ -782,12 +804,37 @@ function openKmModal(){
 
 function addPart(p={}){
   const d=document.createElement("div");d.className="card";d.style.background="var(--sfs)";
-  d.innerHTML='<div class="g3"><div class="field"><label>Pieza</label><input class="pn" value="'+esc(p.nombre||"")+'"></div><div class="field"><label>Ref</label><input class="pr" value="'+esc(p.referencia||"")+'"></div><div class="field"><label>Dónde se compró</label><input class="pt" placeholder="Tienda, web, recambios..." value="'+esc(p.tienda||"")+'"></div><div class="field"><label>Unidades</label><input type="number" step="0.01" class="pq" value="'+(p.cantidad??1)+'"></div><div class="field"><label>Precio (EUR)</label><input type="number" step="0.01" class="pp" value="'+(p.precio??0)+'"></div></div><div class="flex" style="margin-top:6px"><span class="muted">Sub: <strong class="ps">0 EUR</strong></span><button type="button" class="btn-del rm">Quitar</button></div>';
-  d.querySelectorAll("input").forEach(i=>i.addEventListener("input",updTot));
+  let partPhoto=p.photo||"";
+  d.innerHTML='<div class="g3"><div class="field"><label>Pieza</label><input class="pn" value="'+esc(p.nombre||"")+'"></div><div class="field"><label>Ref</label><input class="pr" value="'+esc(p.referencia||"")+'"></div><div class="field"><label>Dónde se compró</label><input class="pt" placeholder="Tienda, web, recambios..." value="'+esc(p.tienda||"")+'"></div><div class="field"><label>Unidades</label><input type="number" step="0.01" class="pq" value="'+(p.cantidad??1)+'"></div><div class="field"><label>Precio (EUR)</label><input type="number" step="0.01" class="pp" value="'+(p.precio??0)+'"></div><div class="field"><label>Foto pieza (opcional)</label><input type="file" accept="image/*" class="pf"></div></div><div class="pbox '+(partPhoto?"":"hidden")+'"><div class="doc-mini-row"><img src="'+partPhoto+'" alt="Pieza" class="doc-mini-thumb pthumb" title="Toca para ampliar" /><span class="muted" style="font-size:.76rem">Foto de pieza</span><button type="button" class="btn-del pclr" style="padding:3px 8px;font-size:.74rem">Quitar</button></div></div><div class="flex" style="margin-top:6px"><span class="muted">Sub: <strong class="ps">0 EUR</strong></span><button type="button" class="btn-del rm">Quitar</button></div>';
+  const pBox=d.querySelector(".pbox");
+  const pThumb=d.querySelector(".pthumb");
+  const pFile=d.querySelector(".pf");
+  const setPPhoto=src=>{
+    partPhoto=src||"";
+    pThumb.src=partPhoto;
+    pBox.classList.toggle("hidden",!partPhoto);
+  };
+  d._getPhoto=()=>partPhoto;
+  pFile.addEventListener("change",e=>{
+    const f=e.target.files&&e.target.files[0];
+    if(!f)return;
+    processImageFile(f,960,0.72,photo=>{
+      setPPhoto(photo);
+      toast("Foto de pieza lista");
+    });
+  });
+  pThumb.addEventListener("click",()=>{
+    if(partPhoto)openPhotoModal(d.querySelector(".pn").value.trim()||"Pieza",d.querySelector(".pr").value.trim()||"",partPhoto,"");
+  });
+  d.querySelector(".pclr").addEventListener("click",()=>{
+    pFile.value="";
+    setPPhoto("");
+  });
+  d.querySelectorAll(".pq,.pp,#lMano").forEach(i=>i.addEventListener("input",updTot));
   d.querySelector(".rm").addEventListener("click",()=>{d.remove();updTot();});
   document.getElementById("partsBox").appendChild(d);updTot();
 }
-function readParts(){return[...document.querySelectorAll("#partsBox .card")].map(d=>({nombre:d.querySelector(".pn").value.trim()||"Material",referencia:d.querySelector(".pr").value.trim(),tienda:d.querySelector(".pt").value.trim(),cantidad:Number(d.querySelector(".pq").value)||0,precio:Number(d.querySelector(".pp").value)||0})).filter(p=>p.cantidad>0||p.precio>0||p.referencia||p.tienda||p.nombre!=="Material");}
+function readParts(){return[...document.querySelectorAll("#partsBox .card")].map(d=>({nombre:d.querySelector(".pn").value.trim()||"Material",referencia:d.querySelector(".pr").value.trim(),tienda:d.querySelector(".pt").value.trim(),cantidad:Number(d.querySelector(".pq").value)||0,precio:Number(d.querySelector(".pp").value)||0,photo:d._getPhoto?d._getPhoto():""})).filter(p=>p.cantidad>0||p.precio>0||p.referencia||p.tienda||p.photo||p.nombre!=="Material");}
 function updTot(){let s=Number(document.getElementById("lMano").value)||0;document.querySelectorAll("#partsBox .card").forEach(d=>{const v=(Number(d.querySelector(".pq").value)||0)*(Number(d.querySelector(".pp").value)||0);d.querySelector(".ps").textContent=eur(v);s+=v;});document.getElementById("lTot").textContent=eur(s);}
 
 function findMatchedPlanTask(c,ptId,desc){
@@ -802,7 +849,7 @@ function findMatchedPlanTask(c,ptId,desc){
 
 function getCurrentData(pt,c){
   if(pt&&pt.current)return pt.current;
-  return{fecha:pt?.ultimaFecha||today(),km:pt?.ultimoKm??(c.km||0),taller:"",manoObra:0,parts:[]};
+  return{fecha:pt?.ultimaFecha||today(),km:pt?.ultimoKm??(c.km||0),taller:"",manoObra:0,parts:[],photo:""};
 }
 
 function openLog(tipo,item=null,pt=null,mode="history"){
@@ -811,6 +858,8 @@ function openLog(tipo,item=null,pt=null,mode="history"){
   const resolvedTipo=(item&&item.tipo)||tipo||"Mantenimiento";
   setSec("coches");setSub(resolvedTipo==="Avería"?"averias":"mantenimiento");
   document.getElementById("logForm").reset();
+  document.getElementById("lPhotoInp").value="";
+  setLogPhotoDraft(item&&item.photo?item.photo:"");
   const matchedPt=resolvedTipo==="Mantenimiento"?(pt||(item?findMatchedPlanTask(c,item.planTaskId,item.desc):null)):null;
   document.getElementById("lMode").value=mode;
   document.getElementById("lId").value=(mode==="history"&&item&&item.id)?item.id:"";
@@ -884,6 +933,7 @@ function completeCurrentMaintenance(pt,c){
       problema:"",
       resolucion:"",
       manoObra:Number(cur.manoObra)||0,
+      photo:cur.photo||"",
       parts:(cur.parts||[]).map(p=>Object.assign({},p))
     };
     if(!Array.isArray(c.logs))c.logs=[];
@@ -899,6 +949,7 @@ function completeCurrentMaintenance(pt,c){
       km:c.km||0,
       taller:archived.taller||"",
       manoObra:0,
+      photo:"",
       parts:[]
     };
 
@@ -910,8 +961,12 @@ function completeCurrentMaintenance(pt,c){
 function logCard(l,c){
   const d=document.createElement("div");d.className="card";
   const brk=l.tipo==="Avería"&&(l.problema||l.resolucion)?'<div class="box-note">'+(l.problema?'<div><strong>Problema:</strong> '+esc(l.problema)+'</div>':'')+(l.resolucion?'<div style="margin-top:4px"><strong>Resolución:</strong> '+esc(l.resolucion)+'</div>':'')+'</div>':'';
-  const pts=(l.parts||[]).map(p=>'- '+esc(p.nombre)+(p.referencia?' <span class="pill">'+esc(p.referencia)+'</span>':'')+(p.tienda?' <span class="pill">Comprado en: '+esc(p.tienda)+'</span>':'')+' ('+p.cantidad+' x '+eur(p.precio)+')').join("<br>");
-  d.innerHTML='<div class="flex"><div><strong>'+esc(l.desc)+'</strong><div class="muted">'+esc(c.alias||c.modelo)+' · '+esc(fdt(l.fecha))+(l.taller?' · '+esc(l.taller):'')+'</div>'+brk+(pts?'<div class="muted" style="margin-top:6px">'+pts+'</div>':'')+'</div><div style="text-align:right"><strong>'+kmf(l.km)+'</strong><div class="muted">'+eur(lCost(l))+'</div></div></div><div class="acts" style="margin-top:8px"><button type="button" class="btn-l ed" style="padding:4px 9px;font-size:.76rem">Editar</button><button type="button" class="btn-del dl">Borrar</button></div>';
+  const pts=(l.parts||[]).map(p=>'- '+esc(p.nombre)+(p.referencia?' <span class="pill">'+esc(p.referencia)+'</span>':'')+(p.tienda?' <span class="pill">Comprado en: '+esc(p.tienda)+'</span>':'')+' ('+p.cantidad+' x '+eur(p.precio)+')'+(p.photo?' <span class="pill">Foto pieza</span>':'')).join("<br>");
+  const facHtml=l.photo?'<img src="'+l.photo+'" alt="Documento '+esc(l.desc)+'" class="doc-img-sm fac-img" title="Toca para ver documento" />':'';
+  d.innerHTML='<div class="flex"><div><strong>'+esc(l.desc)+'</strong> '+(l.photo?'<span class="pill">Ver documento</span>':'')+'<div class="muted">'+esc(c.alias||c.modelo)+' · '+esc(fdt(l.fecha))+(l.taller?' · '+esc(l.taller):'')+'</div>'+brk+(pts?'<div class="muted" style="margin-top:6px">'+pts+'</div>':'')+'</div><div style="text-align:right"><strong>'+kmf(l.km)+'</strong><div class="muted">'+eur(lCost(l))+'</div></div></div>'+facHtml+'<div class="acts" style="margin-top:8px"><button type="button" class="btn-l ed" style="padding:4px 9px;font-size:.76rem">Editar</button><button type="button" class="btn-del dl">Borrar</button></div>';
+  if(l.photo){
+    d.querySelector(".fac-img").addEventListener("click",()=>openPhotoModal("Documento: "+(l.desc||"Registro"),[c.alias,l.fecha?fdt(l.fecha):"",l.taller||"",eur(lCost(l))].filter(Boolean).join(" · "),l.photo,""));
+  }
   d.querySelector(".ed").addEventListener("click",()=>{db.activeId=c.id;openLog(l.tipo,l,null,"history");});
   d.querySelector(".dl").addEventListener("click",()=>{
     pedirConfirmacionBorrado((l.tipo||"Registro")+": "+(l.desc||"Sin concepto"),()=>{
@@ -989,49 +1044,24 @@ function openTireForm(t=null){
 
 function renderCarPhotos(c){
   const photos=Array.isArray(c.carPhotos)?c.carPhotos:[];
+  const sec=document.getElementById("carPhotosSec");
   const box=document.getElementById("rCarPhotos");
   box.innerHTML="";
   if(!photos.length){
-    box.innerHTML='<div class="empty" style="grid-column:1/-1">Sin fotos del coche o piezas todavía. Pulsa <strong>+ Foto del coche / pieza</strong> para sacar una o elegirla de tus fotos.</div>';
+    sec.classList.add("hidden");
     return;
   }
+  sec.classList.remove("hidden");
   photos.forEach(ph=>{
     const el=document.createElement("div");el.className="card";
     const sz=kbFromDataUrl(ph.photo);
-    const meta=[ph.cat||"Pieza / Avería",ph.fecha?fdt(ph.fecha):"",ph.km?kmf(ph.km):"",sz].filter(Boolean).join(" · ");
-    el.innerHTML='<div class="flex"><div><strong>'+esc(ph.title||"Foto")+'</strong> <span class="pill">'+esc(ph.cat||"Pieza / Avería")+'</span><div class="muted">'+esc(meta)+'</div></div><button type="button" class="btn-del dl">Borrar</button></div>'+(ph.note?'<div class="muted" style="margin-top:4px">'+esc(ph.note)+'</div>':'')+'<img src="'+ph.photo+'" alt="'+esc(ph.title||"Foto")+'" class="doc-img" title="Toca para ampliar" />';
-    el.querySelector(".doc-img").addEventListener("click",()=>openPhotoModal(ph.title||"Foto",meta,ph.photo,ph.note||""));
+    const meta=[ph.cat||"Estado general",ph.fecha?fdt(ph.fecha):"",ph.km?kmf(ph.km):"",sz].filter(Boolean).join(" · ");
+    el.innerHTML='<div class="flex"><div><strong>'+esc(ph.title||"Foto del coche")+'</strong> <span class="pill">'+esc(ph.cat||"Estado general")+'</span><div class="muted">'+esc(meta)+'</div></div><button type="button" class="btn-del dl">Borrar</button></div>'+(ph.note?'<div class="muted" style="margin-top:4px">'+esc(ph.note)+'</div>':'')+'<img src="'+ph.photo+'" alt="'+esc(ph.title||"Foto del coche")+'" class="doc-img" title="Toca para ver foto" />';
+    el.querySelector(".doc-img").addEventListener("click",()=>openPhotoModal(ph.title||"Foto del coche",meta,ph.photo,ph.note||""));
     el.querySelector(".dl").addEventListener("click",()=>{
-      pedirConfirmacionBorrado("Foto: "+(ph.title||"Sin título"),()=>{
+      pedirConfirmacionBorrado("Foto del coche: "+(ph.title||"Sin título"),()=>{
         c.carPhotos=(c.carPhotos||[]).filter(x=>x.id!==ph.id);
         save();toast("Foto borrada");
-      });
-    });
-    box.appendChild(el);
-  });
-}
-
-function renderDocs(c){
-  const list=[];
-  if(Array.isArray(c.docsList))list.push(...c.docsList);
-  if(c.fichaPhoto)list.push({id:"legacy-ficha",title:"Ficha técnica",type:"Ficha técnica",note:"",photo:c.fichaPhoto});
-  const box=document.getElementById("docsGalleryBox");
-  box.innerHTML="";
-  if(!list.length){
-    box.innerHTML='<div class="empty" style="grid-column:1/-1">No hay documentos guardados todavía. Pulsa <strong>+ Añadir documento</strong> para hacer una foto o elegirla de tus fotos.</div>';
-    return;
-  }
-  list.forEach(doc=>{
-    const el=document.createElement("div");el.className="card";
-    const sz=kbFromDataUrl(doc.photo);
-    const subMeta=[doc.type||"Otro",sz].filter(Boolean).join(" · ");
-    el.innerHTML='<div class="flex"><div><strong>'+esc(doc.title||"Documento")+'</strong> <span class="pill">'+esc(doc.type||"Otro")+'</span>'+(sz?' <span class="pill">'+esc(sz)+'</span>':'')+'</div><button type="button" class="btn-del dl">Borrar</button></div>'+(doc.note?'<div class="muted" style="margin-top:4px">'+esc(doc.note)+'</div>':'')+'<img src="'+doc.photo+'" alt="'+esc(doc.title||"Documento")+'" class="doc-img" title="Toca para ampliar" />';
-    el.querySelector(".doc-img").addEventListener("click",()=>openPhotoModal(doc.title||"Documento",subMeta,doc.photo,doc.note||""));
-    el.querySelector(".dl").addEventListener("click",()=>{
-      pedirConfirmacionBorrado("Documento: "+(doc.title||"Sin nombre"),()=>{
-        if(doc.id==="legacy-ficha")c.fichaPhoto="";
-        else c.docsList=(c.docsList||[]).filter(x=>x.id!==doc.id);
-        save();toast("Documento borrado");
       });
     });
     box.appendChild(el);
@@ -1098,6 +1128,7 @@ function editMaterialEntry(m,x){
       taller:cData.taller||"",
       desc:m.planTask.nombre,
       manoObra:cData.manoObra||0,
+      photo:cData.photo||"",
       parts:cData.parts||[]
     },m.planTask,"current");
   }else if(m.source==="log"&&m.log){
@@ -1188,7 +1219,11 @@ function renderMaterialsSection(){
       items.forEach(m=>{
         const card=document.createElement("div");
         card.className="card";
-        card.innerHTML='<div class="flex"><div><strong>'+esc(m.p.nombre)+'</strong> <span class="pill">'+esc(m.tag)+'</span>'+(m.p.referencia?' <span class="pill">'+esc(m.p.referencia)+'</span>':'')+(m.p.tienda?' <span class="pill">Comprado en: '+esc(m.p.tienda)+'</span>':'')+'<div class="muted">'+(m.concepto?esc(m.concepto)+' · ':'')+(m.fecha?esc(fdt(m.fecha))+' · ':'')+m.p.cantidad+' ud</div></div><div style="text-align:right"><strong>'+eur((Number(m.p.cantidad)||0)*(Number(m.p.precio)||0))+'</strong><div class="muted">'+eur(m.p.precio)+' / ud</div></div></div><div class="acts" style="margin-top:8px"><button type="button" class="btn-l ed-mat" style="padding:4px 9px;font-size:.76rem">Editar</button><button type="button" class="btn-del dl-mat">Borrar</button></div>';
+        const pPhotoHtml=m.p.photo?'<img src="'+m.p.photo+'" alt="Foto '+esc(m.p.nombre)+'" class="doc-mini-thumb p-view" title="Toca para ver foto de la pieza" />':'';
+        card.innerHTML='<div class="flex"><div><strong>'+esc(m.p.nombre)+'</strong> <span class="pill">'+esc(m.tag)+'</span>'+(m.p.referencia?' <span class="pill">'+esc(m.p.referencia)+'</span>':'')+(m.p.tienda?' <span class="pill">Comprado en: '+esc(m.p.tienda)+'</span>':'')+'<div class="muted">'+(m.concepto?esc(m.concepto)+' · ':'')+(m.fecha?esc(fdt(m.fecha))+' · ':'')+m.p.cantidad+' ud</div></div><div style="text-align:right"><strong>'+eur((Number(m.p.cantidad)||0)*(Number(m.p.precio)||0))+'</strong><div class="muted">'+eur(m.p.precio)+' / ud</div></div></div>'+(pPhotoHtml?'<div style="margin-top:6px">'+pPhotoHtml+'</div>':'')+'<div class="acts" style="margin-top:8px"><button type="button" class="btn-l ed-mat" style="padding:4px 9px;font-size:.76rem">Editar</button><button type="button" class="btn-del dl-mat">Borrar</button></div>';
+        if(m.p.photo){
+          card.querySelector(".p-view").addEventListener("click",()=>openPhotoModal("Pieza: "+(m.p.nombre||"Material"),[x.alias,m.p.referencia||"",m.concepto||""].filter(Boolean).join(" · "),m.p.photo,""));
+        }
         card.querySelector(".ed-mat").addEventListener("click",()=>editMaterialEntry(m,x));
         card.querySelector(".dl-mat").addEventListener("click",()=>deleteMaterialEntry(m,x));
         sec.appendChild(card);
@@ -1232,7 +1267,6 @@ function render(){
   const detailWrap=document.getElementById("carDetailWrap");
   if(!c){
     detailWrap.classList.add("hidden");
-    renderAlertCards("gAlerts",allAtt,'<div class="empty">Sin avisos pendientes.</div>');
     renderMaterialsSection();
     return;
   }
@@ -1244,7 +1278,7 @@ function render(){
   document.getElementById("cBadges").innerHTML=[
     c.matricula?'<span class="pill">Matrícula: '+esc(c.matricula)+'</span>':"",
     c.combustible?'<span class="pill">'+esc(c.combustible)+'</span>':"",
-    '<span class="pill">'+(c.carPhotos||[]).length+' foto(s)</span>'
+    (c.carPhotos||[]).length?'<span class="pill">'+(c.carPhotos||[]).length+' foto(s) del coche</span>':""
   ].filter(Boolean).join("");
   document.getElementById("cVinText").textContent=c.vin||"No indicado";
   document.getElementById("bigKm").textContent=kmf(c.km);
@@ -1258,7 +1292,7 @@ function render(){
   renderCarPhotos(c);
   renderAlertCards("rAlerts",ca,'<div class="empty">Todo al día.</div>');
   const seg=(c.avisos||[]).find(a=>a.tipo==="Seguro"),itv=(c.avisos||[]).find(a=>a.tipo==="ITV");
-  const docCard=a=>a?'<div class="card"><div class="flex"><strong>'+esc(a.nombre)+'</strong><span class="pill">'+esc(a.tipo)+'</span></div><div class="muted" style="margin-top:4px">'+(a.fecha?"Vence "+fdt(a.fecha):"Sin fecha")+(a.nota?" · "+esc(a.nota):"")+'</div><div class="flex" style="margin-top:10px"><strong>'+(a.coste?eur(a.coste):"-")+'</strong><span class="badge b-'+evalAviso(a).lv+'">'+esc(evalAviso(a).lbl)+'</span></div></div>':'<div class="card"><div class="muted">Sin registro</div></div>';
+  const docCard=a=>a?'<div class="card"><div class="flex"><strong>'+esc(a.nombre)+'</strong><span class="pill">'+esc(a.tipo)+'</span></div><div class="muted" style="margin-top:4px">'+(a.fecha?"Vence "+fdt(a.fecha):"Sin fecha de vencimiento")+(a.nota?" · "+esc(a.nota):"")+'</div><div class="flex" style="margin-top:10px"><strong>'+(a.coste?eur(a.coste):"-")+'</strong><span class="badge b-'+evalAviso(a).lv+'">'+esc(evalAviso(a).lbl)+'</span></div></div>':'<div class="card"><div class="muted">Sin registro</div></div>';
   document.getElementById("rDocs").innerHTML=docCard(seg)+docCard(itv);
 
   const ptL=document.getElementById("ptList");ptL.innerHTML="";
@@ -1272,10 +1306,11 @@ function render(){
     const s=calcTask(p,c.km);
     const cur=getCurrentData(p,c);
     const curPartsHtml=(cur.parts&&cur.parts.length)
-      ?'<div class="muted" style="margin-top:6px"><strong>Piezas en curso:</strong> '+cur.parts.map(pr=>esc(pr.nombre)+' ('+pr.cantidad+' x '+eur(pr.precio)+')').join(", ")+'</div>'
+      ?'<div class="muted" style="margin-top:6px"><strong>Piezas en curso:</strong> '+cur.parts.map(pr=>esc(pr.nombre)+' ('+pr.cantidad+' x '+eur(pr.precio)+')'+(pr.photo?' [foto]':'')).join(", ")+'</div>'
       :'<div class="muted" style="margin-top:6px">Piezas en curso: ninguna añadida aún</div>';
+    const curFacHtml=cur.photo?'<div class="muted" style="margin-top:4px">Documento en curso adjunto</div>':'';
     const d=document.createElement("div");d.className="card";
-    d.innerHTML='<div class="flex"><div><strong>'+esc(p.nombre)+'</strong> <span class="pill">En curso</span><div class="muted">Intervalo cada '+kmf(p.intervaloKm)+' · Último cambio '+kmf(p.ultimoKm)+' · Siguiente '+kmf(s.nk)+'</div>'+curPartsHtml+'</div><span class="badge b-'+s.lv+'">'+s.lbl+'</span></div><div style="margin-top:8px;font-weight:700">'+esc(s.txt)+'</div><div class="track"><div class="fill '+s.lv+'" style="width:'+s.pct+'%"></div></div><div class="flex"><div class="acts"><button type="button" class="btn-d rl">Realizado</button><button type="button" class="btn-l rg">Ver / Piezas en curso</button></div><div class="acts"><button type="button" class="btn-l ed" style="padding:4px 8px;font-size:.76rem">Editar / Intervalo</button><button type="button" class="btn-del dl">Borrar</button></div></div>';
+    d.innerHTML='<div class="flex"><div><strong>'+esc(p.nombre)+'</strong> <span class="pill">En curso</span><div class="muted">Intervalo cada '+kmf(p.intervaloKm)+' · Último cambio '+kmf(p.ultimoKm)+' · Siguiente '+kmf(s.nk)+'</div>'+curPartsHtml+curFacHtml+'</div><span class="badge b-'+s.lv+'">'+s.lbl+'</span></div><div style="margin-top:8px;font-weight:700">'+esc(s.txt)+'</div><div class="track"><div class="fill '+s.lv+'" style="width:'+s.pct+'%"></div></div><div class="flex"><div class="acts"><button type="button" class="btn-d rl">Realizado</button><button type="button" class="btn-l rg">Ver / Piezas y doc.</button></div><div class="acts"><button type="button" class="btn-l ed" style="padding:4px 8px;font-size:.76rem">Editar / Intervalo</button><button type="button" class="btn-del dl">Borrar</button></div></div>';
     d.querySelector(".rl").addEventListener("click",()=>completeCurrentMaintenance(p,c));
     d.querySelector(".rg").addEventListener("click",()=>{
       const cData=getCurrentData(p,c);
@@ -1287,6 +1322,7 @@ function render(){
         taller:cData.taller||"",
         desc:p.nombre,
         manoObra:cData.manoObra||0,
+        photo:cData.photo||"",
         parts:cData.parts||[]
       },p,"current");
     });
@@ -1318,24 +1354,49 @@ function render(){
   if(!tL.children.length)tL.innerHTML='<div class="empty">No hay ruedas registradas. Pulsa <strong>+ Añadir ruedas</strong> para registrar las que llevas montadas.</div>';
 
   const aL=document.getElementById("aList");aL.innerHTML="";
-  (c.avisos||[]).forEach(a=>{
+  const sortedAvisos=(c.avisos||[]).slice().sort((a,b)=>{
+    const fa=a.fecha?new Date(a.fecha+"T00:00:00").getTime():Infinity;
+    const fb=b.fecha?new Date(b.fecha+"T00:00:00").getTime():Infinity;
+    if(fa!==fb)return fa-fb;
+    return String(a.nombre||a.tipo||"").localeCompare(String(b.nombre||b.tipo||""),"es");
+  });
+  sortedAvisos.forEach(a=>{
     const ev=evalAviso(a),d=document.createElement("div");d.className="card";
-    d.innerHTML='<div class="flex"><div><strong>'+esc(a.nombre)+'</strong> <span class="pill">'+esc(a.tipo)+'</span></div><span class="badge b-'+ev.lv+'">'+esc(ev.lbl)+'</span></div><div class="muted" style="margin-top:4px">'+(a.fecha?"Vence "+fdt(a.fecha):"Sin fecha")+'</div><div style="margin-top:8px;font-weight:700">'+esc(ev.txt)+'</div><div class="track"><div class="fill '+ev.lv+'" style="width:'+ev.pct+'%"></div></div>'+(a.nota?'<div class="muted">'+esc(a.nota)+'</div>':'')+'<div class="flex" style="margin-top:10px"><div class="acts"><button type="button" class="btn-d dn">Hecho</button><button type="button" class="btn-l rn">Renovar 1 año</button></div><div class="acts"><button type="button" class="btn-l ed" style="padding:4px 8px;font-size:.76rem">Editar</button><button type="button" class="btn-del dl">Borrar</button></div></div>';
+    const photoSrc=a.photo||"";
+    const photoHtml=photoSrc
+      ?'<img src="'+photoSrc+'" alt="'+esc(a.nombre||a.tipo)+'" class="doc-img-sm tr-img" title="Toca para ver documento" />'
+      :'';
+    const renewBtn=a.fecha?'<button type="button" class="btn-l rn">Renovar 1 año</button>':"";
+    d.innerHTML='<div class="flex"><div><strong>'+esc(a.nombre)+'</strong> <span class="pill">'+esc(a.tipo)+'</span></div><span class="badge b-'+ev.lv+'">'+esc(ev.lbl)+'</span></div><div class="muted" style="margin-top:4px">'+(a.fecha?"Vence "+fdt(a.fecha):"Sin fecha · Sin aviso automático")+'</div><div style="margin-top:8px;font-weight:700">'+esc(ev.txt)+'</div>'+(a.fecha?'<div class="track"><div class="fill '+ev.lv+'" style="width:'+ev.pct+'%"></div></div>':'')+(a.nota?'<div class="muted">'+esc(a.nota)+'</div>':'')+photoHtml+'<div class="flex" style="margin-top:10px"><div class="acts"><button type="button" class="btn-d dn">Hecho</button>'+renewBtn+'</div><div class="acts"><button type="button" class="btn-l ed" style="padding:4px 8px;font-size:.76rem">Editar</button><button type="button" class="btn-del dl">Borrar</button></div></div>';
+    if(photoSrc){
+      d.querySelector(".tr-img").addEventListener("click",()=>openPhotoModal(a.nombre||a.tipo,[a.tipo,a.fecha?"Vence "+fdt(a.fecha):"Sin fecha"].filter(Boolean).join(" · "),photoSrc,a.nota||""));
+    }
     d.querySelector(".dn").addEventListener("click",()=>{c.hechos.unshift({id:"h"+Date.now(),nombre:a.nombre,fecha:today(),coste:Number(a.coste)||0});save();toast("Marcado Hecho");});
-    d.querySelector(".rn").addEventListener("click",()=>{c.hechos.unshift({id:"h"+Date.now(),nombre:a.nombre,fecha:a.fecha||today(),coste:Number(a.coste)||0});a.fecha=addMo(a.fecha||today(),12);save();toast("Renovado 1 año");});
-    d.querySelector(".ed").addEventListener("click",()=>{document.getElementById("aId").value=a.id;document.getElementById("aNom").value=a.nombre;document.getElementById("aTip").value=a.tipo;document.getElementById("aFec").value=a.fecha||"";document.getElementById("aCos").value=a.coste??"";document.getElementById("aNot").value=a.nota||"";document.getElementById("alertCard").classList.remove("hidden");});
+    const rnBtn=d.querySelector(".rn");
+    if(rnBtn){
+      rnBtn.addEventListener("click",()=>{c.hechos.unshift({id:"h"+Date.now(),nombre:a.nombre,fecha:a.fecha||today(),coste:Number(a.coste)||0});a.fecha=addMo(a.fecha||today(),12);save();toast("Renovado 1 año");});
+    }
+    d.querySelector(".ed").addEventListener("click",()=>{
+      document.getElementById("aId").value=a.id;
+      document.getElementById("aNom").value=a.nombre;
+      document.getElementById("aTip").value=a.tipo;
+      document.getElementById("aFec").value=a.fecha||"";
+      document.getElementById("aCos").value=a.coste??"";
+      document.getElementById("aNot").value=a.nota||"";
+      document.getElementById("aPhotoInp").value="";
+      setAlertPhotoDraft(photoSrc);
+      document.getElementById("alertCard").classList.remove("hidden");
+    });
     d.querySelector(".dl").addEventListener("click",()=>{
-      pedirConfirmacionBorrado("Aviso: "+a.nombre,()=>{
-        c.avisos=c.avisos.filter(x=>x.id!==a.id);save();toast("Aviso borrado");
+      pedirConfirmacionBorrado("Trámite: "+a.nombre,()=>{
+        c.avisos=c.avisos.filter(x=>x.id!==a.id);
+        save();toast("Trámite borrado");
       });
     });
     aL.appendChild(d);
   });
   document.getElementById("aDone").innerHTML=(c.hechos||[]).length?c.hechos.map(h=>'<div class="card flex"><span>'+esc(h.nombre)+'</span><span class="muted">'+esc(fdt(h.fecha))+(h.coste?" · "+eur(h.coste):"")+'</span></div>').join(""):'<div class="empty">Sin registros hechos.</div>';
 
-  renderDocs(c);
-
-  renderAlertCards("gAlerts",allAtt,'<div class="empty">Sin avisos pendientes.</div>');
   renderMaterialsSection();
 }
 
@@ -1445,7 +1506,7 @@ document.getElementById("carPhotoForm").addEventListener("submit",e=>{
     if(!Array.isArray(c.carPhotos))c.carPhotos=[];
     c.carPhotos.unshift({id:"ph"+Date.now(),title,cat,note,fecha:today(),km:c.km||0,photo});
     document.getElementById("carPhotoFormCard").classList.add("hidden");
-    save();toast("Foto comprimida y guardada");
+    save();toast("Foto del coche guardada");
   });
 });
 
@@ -1458,7 +1519,12 @@ function startNewCarForm(fromPanel=false){
 }
 
 document.getElementById("btnPanelAdd").addEventListener("click",()=>startNewCarForm(true));
-document.getElementById("goAlertsLink").addEventListener("click",()=>setSec("avisos"));
+document.getElementById("goAlertsLink").addEventListener("click",()=>{
+  if(!car())return;
+  setSec("coches");
+  setSub("avisos");
+  render();
+});
 document.getElementById("goCarsLink").addEventListener("click",()=>setSec("coches"));
 document.getElementById("backPanelBtn").addEventListener("click",()=>setSec("panel"));
 document.getElementById("carSel").addEventListener("change",e=>{db.activeId=e.target.value;save();});
@@ -1500,35 +1566,6 @@ document.getElementById("carForm").addEventListener("submit",e=>{
   document.getElementById("carFormCard").classList.add("hidden");save();toast("Vehículo guardado");
 });
 
-document.getElementById("addDocBtn").addEventListener("click",()=>{
-  if(!car())return;
-  if(!canAddNewItem())return;
-  document.getElementById("docForm").reset();
-  const fc=document.getElementById("docFormCard");
-  fc.classList.remove("hidden");
-  setTimeout(()=>document.getElementById("dPhotoInp").click(),80);
-});
-document.getElementById("cancelDocBtn").addEventListener("click",()=>document.getElementById("docFormCard").classList.add("hidden"));
-document.getElementById("docForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  if(!canAddNewItem())return;
-  const c=car();if(!c)return;
-  const f=document.getElementById("dPhotoInp").files&&document.getElementById("dPhotoInp").files[0];
-  if(!f){
-    showNoticeModal({title:"Falta la foto",tag:"CAMPO OBLIGATORIO",main:"Selecciona o haz una foto del documento",sub:"Debes elegir una imagen antes de guardar."});
-    return;
-  }
-  const title=document.getElementById("dTitle").value.trim();
-  const type=document.getElementById("dType").value;
-  const note=document.getElementById("dNote").value.trim();
-  processImageFile(f,960,0.72,photo=>{
-    if(!Array.isArray(c.docsList))c.docsList=[];
-    c.docsList.unshift({id:"d"+Date.now(),title,type,note,photo});
-    document.getElementById("docFormCard").classList.add("hidden");
-    save();toast("Documento comprimido y guardado");
-  });
-});
-
 const closeKm=()=>document.getElementById("kmModalBg").classList.add("hidden");
 document.getElementById("openKmModalBtn").addEventListener("click",openKmModal);
 document.getElementById("xKmModal").addEventListener("click",closeKm);
@@ -1539,7 +1576,22 @@ document.getElementById("qMaintBtn").addEventListener("click",goToUsedParts);
 document.getElementById("openMaint2").addEventListener("click",goToUsedParts);
 document.getElementById("qBreakBtn").addEventListener("click",()=>openLog("Avería",null,null,"history"));
 document.getElementById("addBrkBtn").addEventListener("click",()=>openLog("Avería",null,null,"history"));
-document.getElementById("closeLogBtn").addEventListener("click",()=>document.getElementById("logCard").classList.add("hidden"));
+document.getElementById("closeLogBtn").addEventListener("click",()=>{
+  setLogPhotoDraft("");
+  document.getElementById("logCard").classList.add("hidden");
+});
+document.getElementById("clearLogPhotoBtn").addEventListener("click",()=>{
+  document.getElementById("lPhotoInp").value="";
+  setLogPhotoDraft("");
+});
+document.getElementById("lPhotoInp").addEventListener("change",e=>{
+  const f=e.target.files&&e.target.files[0];
+  if(!f)return;
+  processImageFile(f,960,0.72,photo=>{
+    setLogPhotoDraft(photo);
+    toast("Foto lista para guardar");
+  });
+});
 document.getElementById("addPartBtn").addEventListener("click",()=>addPart());
 document.getElementById("lMano").addEventListener("input",updTot);
 document.getElementById("logForm").addEventListener("submit",e=>{
@@ -1553,21 +1605,23 @@ document.getElementById("logForm").addEventListener("submit",e=>{
   const pt=tipo==="Mantenimiento"?findMatchedPlanTask(c,ptId,desc):null;
 
   if(mode==="current"&&pt){
-    pt.current={fecha,km:kmv,taller,manoObra,parts};
+    pt.current={fecha,km:kmv,taller,manoObra,photo:draftLogPhoto||"",parts};
     if(kmv>(c.km||0))c.km=kmv;
+    setLogPhotoDraft("");
     document.getElementById("logCard").classList.add("hidden");
     save();
     toast("Mantenimiento en curso guardado");
     return;
   }
 
-  const item={id:id||"l"+Date.now(),planTaskId:pt?pt.id:ptId,tipo,fecha,km:kmv,taller,desc,problema:tipo==="Avería"?document.getElementById("lProb").value.trim():"",resolucion:tipo==="Avería"?document.getElementById("lRes").value.trim():"",manoObra,parts};
+  const item={id:id||"l"+Date.now(),planTaskId:pt?pt.id:ptId,tipo,fecha,km:kmv,taller,desc,problema:tipo==="Avería"?document.getElementById("lProb").value.trim():"",resolucion:tipo==="Avería"?document.getElementById("lRes").value.trim():"",manoObra,photo:draftLogPhoto||"",parts};
   if(id){const i=c.logs.findIndex(x=>x.id===id);if(i>-1)c.logs[i]=item;}else c.logs.push(item);
   if(tipo==="Mantenimiento"&&pt){
     pt.ultimoKm=kmv;
     pt.ultimaFecha=fecha;
   }
   if(kmv>(c.km||0))c.km=kmv;
+  setLogPhotoDraft("");
   document.getElementById("logCard").classList.add("hidden");save();toast("Guardado");
 });
 
@@ -1578,7 +1632,7 @@ document.getElementById("ptForm").addEventListener("submit",e=>{
   const id=document.getElementById("ptId").value;
   if(!id&&!canAddNewItem())return;
   const d={nombre:document.getElementById("ptName").value.trim(),intervaloKm:Math.max(100,Number(document.getElementById("ptInt").value)||10000),ultimoKm:Number(document.getElementById("ptLast").value)||0,ultimaFecha:document.getElementById("ptDate").value};
-  if(id){const i=c.planTasks.findIndex(x=>x.id===id);if(i>-1)c.planTasks[i]=Object.assign({},c.planTasks[i],d);}else c.planTasks.push(Object.assign({id:"p"+Date.now(),current:{fecha:d.ultimaFecha||today(),km:d.ultimoKm||c.km||0,taller:"",manoObra:0,parts:[]}},d));
+  if(id){const i=c.planTasks.findIndex(x=>x.id===id);if(i>-1)c.planTasks[i]=Object.assign({},c.planTasks[i],d);}else c.planTasks.push(Object.assign({id:"p"+Date.now(),current:{fecha:d.ultimaFecha||today(),km:d.ultimoKm||c.km||0,taller:"",manoObra:0,photo:"",parts:[]}},d));
   document.getElementById("ptCard").classList.add("hidden");save();toast("Tarea guardada");
 });
 
@@ -1595,15 +1649,57 @@ document.getElementById("tireForm").addEventListener("submit",e=>{
   document.getElementById("tireCard").classList.add("hidden");save();toast(id?"Cambios en ruedas guardados":"Ruedas guardadas");
 });
 
-document.getElementById("addAlertBtn").addEventListener("click",()=>{if(!car())return;if(!canAddNewItem())return;document.getElementById("aId").value="";document.getElementById("alertForm").reset();document.getElementById("alertCard").classList.remove("hidden");});
-document.getElementById("cancelAlertBtn").addEventListener("click",()=>document.getElementById("alertCard").classList.add("hidden"));
+document.getElementById("addAlertBtn").addEventListener("click",()=>{
+  if(!car())return;
+  if(!canAddNewItem())return;
+  document.getElementById("aId").value="";
+  document.getElementById("alertForm").reset();
+  setAlertPhotoDraft("");
+  document.getElementById("alertCard").classList.remove("hidden");
+});
+document.getElementById("cancelAlertBtn").addEventListener("click",()=>{
+  setAlertPhotoDraft("");
+  document.getElementById("alertCard").classList.add("hidden");
+});
+document.getElementById("clearAlertPhotoBtn").addEventListener("click",()=>{
+  document.getElementById("aPhotoInp").value="";
+  setAlertPhotoDraft("");
+});
+document.getElementById("aPhotoInp").addEventListener("change",e=>{
+  const f=e.target.files&&e.target.files[0];
+  if(!f)return;
+  processImageFile(f,960,0.72,photo=>{
+    setAlertPhotoDraft(photo);
+    toast("Foto lista para guardar");
+  });
+});
 document.getElementById("alertForm").addEventListener("submit",e=>{
   e.preventDefault();const c=car();if(!c)return;
   const id=document.getElementById("aId").value;
   if(!id&&!canAddNewItem())return;
-  const d={nombre:document.getElementById("aNom").value.trim(),tipo:document.getElementById("aTip").value,fecha:document.getElementById("aFec").value,coste:Number(document.getElementById("aCos").value)||0,nota:document.getElementById("aNot").value.trim()};
-  if(id){const i=c.avisos.findIndex(x=>x.id===id);if(i>-1)c.avisos[i]=Object.assign({},c.avisos[i],d);}else c.avisos.push(Object.assign({id:"a"+Date.now()},d));
-  document.getElementById("alertCard").classList.add("hidden");save();toast("Aviso guardado");
+  if(!Array.isArray(c.avisos))c.avisos=[];
+  const d={
+    nombre:document.getElementById("aNom").value.trim(),
+    tipo:document.getElementById("aTip").value,
+    fecha:document.getElementById("aFec").value,
+    coste:Number(document.getElementById("aCos").value)||0,
+    nota:document.getElementById("aNot").value.trim(),
+    photo:draftAlertPhoto||""
+  };
+  let savedAviso;
+  if(id){
+    const i=c.avisos.findIndex(x=>x.id===id);
+    if(i>-1){
+      c.avisos[i]=Object.assign({},c.avisos[i],d);
+      savedAviso=c.avisos[i];
+    }
+  }
+  if(!savedAviso){
+    savedAviso=Object.assign({id:"a"+Date.now()},d);
+    c.avisos.push(savedAviso);
+  }
+  setAlertPhotoDraft("");
+  document.getElementById("alertCard").classList.add("hidden");save();toast("Trámite guardado");
 });
 
 function exportJson(){
