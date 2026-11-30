@@ -6,7 +6,8 @@
 <title>Garaje - Mantenimiento</title>
 <style>
 :root{--sb:#141517;--sbt:#a1a1aa;--sba:#27272a;--bg:#f8f7f4;--sf:#fff;--sfs:#faf9f6;--tx:#18181b;--mu:#71717a;--bd:#e4e4e7;--ac:#ea580c;--ach:#c2410c;--okb:#dcfce7;--okt:#166534;--wrb:#fef9c3;--wrt:#854d0e;--bdb:#fee2e2;--bdt:#991b1b;--r:12px}
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{touch-action:pan-y;-webkit-overflow-scrolling:touch}
 body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx);line-height:1.45}
 .layout{display:flex;min-height:100vh}
 .sidebar{width:210px;flex-shrink:0;background:var(--sb);color:var(--sbt);display:flex;flex-direction:column;justify-content:space-between;padding:16px 12px;position:sticky;top:0;height:100vh}
@@ -73,7 +74,7 @@ body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg
 .btn-del-solid:hover{background:#991b1b}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}
-.card,.stat,.panel{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(24,24,27,.05)}
+.card,.stat,.panel{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(24,24,27,.05);touch-action:pan-y;-webkit-overflow-scrolling:touch}
 .car-hero{background:linear-gradient(135deg,#fff 0%,#faf9f6 100%);border:1px solid var(--bd);border-radius:16px;padding:20px;margin-bottom:14px;box-shadow:0 2px 6px rgba(24,24,27,.05)}
 .car-hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px}
 .car-badge-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -81,7 +82,7 @@ body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg
 .card-click:hover{border-color:#a1a1aa;transform:translateY(-1px)}
 .lbl{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
 .val{font-size:1.45rem;font-weight:700;margin-top:4px}
-.tabs{display:flex;gap:18px;border-bottom:1px solid var(--bd);margin-bottom:16px;overflow-x:auto}
+.tabs{display:flex;gap:18px;border-bottom:1px solid var(--bd);margin-bottom:16px;overflow-x:auto;touch-action:pan-x;-webkit-overflow-scrolling:touch}
 .tbtn{border:0;background:0;color:var(--mu);font-size:.88rem;font-weight:500;padding:9px 2px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
 .tbtn.active{color:var(--tx);font-weight:600;border-bottom-color:var(--ac)}
 .sec{margin-bottom:22px}.stitle{font-size:.98rem;font-weight:700;margin:0 0 8px}
@@ -116,6 +117,7 @@ textarea{min-height:64px;resize:vertical}
 .muted{color:var(--mu);font-size:.82rem}.hidden{display:none!important}
 .toast{position:fixed;bottom:20px;right:20px;z-index:90;background:var(--sb);color:#fff;padding:9px 14px;border-radius:9px;font-size:.84rem;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
+.lista-scroll,.modal-body,.contenedor-scroll{touch-action:pan-y;-webkit-overflow-scrolling:touch}
 </style>
 </head>
 <body>
@@ -523,6 +525,87 @@ textarea{min-height:64px;resize:vertical}
 <div id="toast" class="toast"></div>
 
 <script>
+(() => {
+  const UMBRAL_MOVIMIENTO_PX = 10;
+  const UMBRAL_SCROLL_PX = 6;
+  const VENTANA_TRAS_SCROLL_MS = 140;
+
+  let inicioX = 0;
+  let inicioY = 0;
+  let scrollInicioY = 0;
+  let seMovio = false;
+  let ultimoScrollTimestamp = 0;
+
+  window.__garajeDidMove = () => seMovio;
+
+  document.addEventListener(
+    "touchstart",
+    (e) => {
+      if (e.touches.length === 1) {
+        inicioX = e.touches[0].clientX;
+        inicioY = e.touches[0].clientY;
+        scrollInicioY = window.scrollY || window.pageYOffset || 0;
+        seMovio = false;
+      }
+    },
+    { passive: true, capture: true }
+  );
+
+  document.addEventListener(
+    "touchmove",
+    (e) => {
+      if (e.touches.length !== 1) return;
+      const dx = Math.abs(e.touches[0].clientX - inicioX);
+      const dy = Math.abs(e.touches[0].clientY - inicioY);
+      const scrollActualY = window.scrollY || window.pageYOffset || 0;
+      const deltaScroll = Math.abs(scrollActualY - scrollInicioY);
+
+      if (dy > UMBRAL_MOVIMIENTO_PX || dx > UMBRAL_MOVIMIENTO_PX || deltaScroll > UMBRAL_SCROLL_PX) {
+        seMovio = true;
+      }
+    },
+    { passive: true, capture: true }
+  );
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      ultimoScrollTimestamp = Date.now();
+      const scrollActualY = window.scrollY || window.pageYOffset || 0;
+      if (Math.abs(scrollActualY - scrollInicioY) > UMBRAL_SCROLL_PX) {
+        seMovio = true;
+      }
+    },
+    { passive: true, capture: true }
+  );
+
+  document.addEventListener(
+    "touchend",
+    () => {
+      if (seMovio) {
+        ultimoScrollTimestamp = Date.now();
+      }
+    },
+    { passive: true, capture: true }
+  );
+
+  document.addEventListener(
+    "click",
+    (e) => {
+      const fueJustoTrasScroll = Date.now() - ultimoScrollTimestamp < VENTANA_TRAS_SCROLL_MS;
+      if (seMovio || fueJustoTrasScroll) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === "function") {
+          e.stopImmediatePropagation();
+        }
+        seMovio = false;
+      }
+    },
+    true
+  );
+})();
+
 (function(){
 const KEY="garaje_v19", TRIAL_DAYS=15, MAX_CARS_TRIAL=2;
 const today=()=>new Date().toISOString().slice(0,10);
@@ -1553,6 +1636,7 @@ function bindHeroAction(el,action){
   };
   el.addEventListener("touchend",e=>{
     if(!isTabletOrMobileView())return;
+    if(window.__garajeDidMove&&window.__garajeDidMove())return;
     e.preventDefault();
     runOnce();
   },{passive:false});
