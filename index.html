@@ -104,6 +104,7 @@ textarea{min-height:64px;resize:vertical}
 .doc-mini-row{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:4px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--sfs)}
 .doc-mini-thumb{width:46px;height:46px;border-radius:6px;object-fit:cover;border:1px solid var(--bd);display:block;cursor:pointer}
 .doc-img-full{max-width:100%;max-height:72vh;border-radius:10px;display:block;margin:0 auto;object-fit:contain}
+.photo-pick-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:80}
 .modal{width:100%;max-width:410px;background:#fff;border-radius:16px;padding:20px;box-shadow:0 20px 45px rgba(0,0,0,.22)}
 .modal-photo{width:100%;max-width:720px;background:#fff;border-radius:16px;padding:18px;box-shadow:0 20px 45px rgba(0,0,0,.28)}
@@ -227,7 +228,16 @@ textarea{min-height:64px;resize:vertical}
                 <div class="g3">
                   <div class="field"><label>Título / Zona *</label><input id="cpTitle" required placeholder="Ej. Frontal, Lateral, Interior..." /></div>
                   <div class="field"><label>Categoría</label><select id="cpCat"><option>Estado general</option><option>Ruedas</option><option>Mantenimiento</option><option>Carrocería</option></select></div>
-                  <div class="field"><label>Hacer foto o elegir de fotos *</label><input id="cpPhotoInp" type="file" accept="image/*" required /></div>
+                  <div class="field">
+                    <label>Foto del coche *</label>
+                    <div class="photo-pick-row">
+                      <button id="cpCamBtn" class="btn-l" style="padding:6px 10px;font-size:.78rem" type="button">Hacer foto</button>
+                      <button id="cpGalBtn" class="btn-l" style="padding:6px 10px;font-size:.78rem" type="button">Elegir archivo</button>
+                    </div>
+                    <input id="cpPhotoInp" type="file" accept="image/*" class="hidden" />
+                    <input id="cpCamInp" type="file" accept="image/*" capture="environment" class="hidden" />
+                    <div id="cpFileName" class="muted" style="font-size:.74rem">Ninguna foto seleccionada</div>
+                  </div>
                 </div>
                 <div class="field" style="margin-top:8px"><label>Nota</label><input id="cpNote" placeholder="Nota opcional..." /></div>
                 <div style="margin-top:10px"><button class="btn-o" type="submit">Guardar foto</button></div>
@@ -276,7 +286,7 @@ textarea{min-height:64px;resize:vertical}
                   <div class="stitle" style="margin:0">Mantenimiento en curso y plan</div>
                   <div class="sub" style="margin:0">Ordenados por menor km restante; al pulsar <strong>Realizado</strong> pasan a anteriores y abren el siguiente ciclo.</div>
                 </div>
-                <div class="acts"><button id="openMaint2" class="btn-l" type="button">Piezas utilizadas</button><button id="addPtBtn" class="btn-o" type="button">+ Tarea</button></div>
+                <div class="acts"><button id="openMaint2" class="btn-l" type="button">Piezas utilizadas</button><button id="addPtBtn" class="btn-o" type="button">+ Añadir mantenimiento</button></div>
               </div>
               <div id="ptCard" class="panel hidden">
                 <form id="ptForm"><input type="hidden" id="ptId" />
@@ -313,7 +323,15 @@ textarea{min-height:64px;resize:vertical}
                   <div class="field"><label>Km reales del cambio *</label><input id="lKm" type="number" min="0" required /></div>
                   <div class="field"><label>Taller</label><input id="lTaller" placeholder="Taller / Garage" /></div>
                   <div class="field"><label>Mano de obra (EUR)</label><input id="lMano" type="number" min="0" step="0.01" value="0" /></div>
-                  <div class="field"><label>Foto del documento (opcional)</label><input id="lPhotoInp" type="file" accept="image/*" /></div>
+                  <div class="field">
+                    <label>Foto del documento (opcional)</label>
+                    <div class="photo-pick-row">
+                      <button id="lCamBtn" class="btn-l" style="padding:6px 10px;font-size:.78rem" type="button">Hacer foto</button>
+                      <button id="lGalBtn" class="btn-l" style="padding:6px 10px;font-size:.78rem" type="button">Elegir archivo</button>
+                    </div>
+                    <input id="lPhotoInp" type="file" accept="image/*" class="hidden" />
+                    <input id="lCamInp" type="file" accept="image/*" capture="environment" class="hidden" />
+                  </div>
                 </div>
                 <div id="lPhotoPreviewBox" class="hidden">
                   <div class="doc-mini-row">
@@ -338,27 +356,32 @@ textarea{min-height:64px;resize:vertical}
             <div id="sub-ruedas" class="hidden">
               <div class="flex" style="margin-bottom:10px">
                 <div>
-                  <div class="stitle" style="margin:0">Ruedas</div>
-                  <div class="sub" style="margin:0">Pulsa <strong>Editar</strong> en tus ruedas para anotar rotaciones, pinchazos, presiones o cambiar cualquier dato.</div>
+                  <div class="stitle" style="margin:0">Neumáticos activos (por neumático)</div>
+                  <div class="sub" style="margin:0">Registra cada neumático por separado. Al pulsar <strong>Cambio realizado</strong> se guarda el anterior con los km recorridos y su coste y se inicia el nuevo.</div>
                 </div>
-                <button id="addTireBtn" class="btn-o" type="button">+ Añadir ruedas</button>
+                <button id="addTireBtn" class="btn-o" type="button">+ Añadir neumático</button>
               </div>
               <div id="tireCard" class="panel hidden">
-                <div class="flex" style="margin-bottom:10px"><strong id="tireFormTitle">Ruedas</strong><button id="xTireBtn" class="btn-l" style="padding:3px 8px" type="button">X</button></div>
+                <div class="flex" style="margin-bottom:10px"><strong id="tireFormTitle">Neumático</strong><button id="xTireBtn" class="btn-l" style="padding:3px 8px" type="button">X</button></div>
                 <form id="tireForm"><input type="hidden" id="tId" />
                   <div class="g3">
+                    <div class="field"><label>Posición / Rueda</label><select id="tPos"><option value="">Sin especificar</option><option>Delantero izq.</option><option>Delantero der.</option><option>Trasero izq.</option><option>Trasero der.</option></select></div>
                     <div class="field"><label>Marca *</label><input id="tMarca" required placeholder="Ej. Marca" /></div>
                     <div class="field"><label>Modelo *</label><input id="tMod" required placeholder="Ej. Modelo 0000" /></div>
-                    <div class="field"><label>Medida</label><input id="tMed" placeholder="Ej. 000/00 R00" /></div>
-                    <div class="field"><label>Fecha *</label><input id="tFec" type="date" required /></div>
+                    <div class="field"><label>Medida</label><input id="tMed" placeholder="Ej. 205/55 R16" /></div>
+                    <div class="field"><label>Fecha montaje *</label><input id="tFec" type="date" required /></div>
                     <div class="field"><label>Km montaje *</label><input id="tKm" type="number" min="0" required /></div>
-                    <div class="field"><label>Coste (EUR) *</label><input id="tCoste" type="number" min="0" step="0.01" required /></div>
+                    <div class="field"><label>Coste neumático (EUR) *</label><input id="tCoste" type="number" min="0" step="0.01" required /></div>
                   </div>
-                  <div class="field" style="margin-top:8px"><label>Notas / Rotaciones / Pinchazos / Incidencias</label><textarea id="tNotas" placeholder="Rotaciones, presiones, incidencias..."></textarea></div>
-                  <div class="acts" style="margin-top:10px"><button class="btn-o" type="submit">Guardar cambios</button><button id="cancelTireBtn" class="btn-l" type="button">Cancelar</button></div>
+                  <div class="field" style="margin-top:8px"><label>Notas / Rotaciones / Pinchazos / Incidencias</label><textarea id="tNotas" placeholder="Rotaciones, presiones, pinchazos..."></textarea></div>
+                  <div class="acts" style="margin-top:10px"><button class="btn-o" type="submit">Guardar neumático</button><button id="cancelTireBtn" class="btn-l" type="button">Cancelar</button></div>
                 </form>
               </div>
               <div id="tireList"></div>
+              <div class="sec" style="margin-top:20px">
+                <div class="stitle" style="margin:0 0 8px">Neumáticos anteriores</div>
+                <div id="tireHistList"></div>
+              </div>
             </div>
 
             <div id="sub-avisos" class="hidden">
@@ -374,7 +397,15 @@ textarea{min-height:64px;resize:vertical}
                     <div class="field"><label>Fecha vencimiento (opcional)</label><input id="aFec" type="date" /></div>
                     <div class="field"><label>Coste (EUR)</label><input id="aCos" type="number" min="0" step="0.01" placeholder="0" /></div>
                     <div class="field"><label>Nota</label><input id="aNot" placeholder="Opcional" /></div>
-                    <div class="field"><label>Foto del documento (opcional)</label><input id="aPhotoInp" type="file" accept="image/*" /></div>
+                    <div class="field">
+                      <label>Foto del documento (opcional)</label>
+                      <div class="photo-pick-row">
+                        <button id="aCamBtn" class="btn-l" style="padding:6px 10px;font-size:.78rem" type="button">Hacer foto</button>
+                        <button id="aGalBtn" class="btn-l" style="padding:6px 10px;font-size:.78rem" type="button">Elegir archivo</button>
+                      </div>
+                      <input id="aPhotoInp" type="file" accept="image/*" class="hidden" />
+                      <input id="aCamInp" type="file" accept="image/*" capture="environment" class="hidden" />
+                    </div>
                   </div>
                   <div id="aPhotoPreviewBox" class="hidden">
                     <div class="doc-mini-row">
@@ -426,6 +457,23 @@ textarea{min-height:64px;resize:vertical}
       <div class="field"><label for="mNewKm">Nuevo kilometraje total</label><input id="mNewKm" class="km-input" type="number" min="0" required /></div>
       <div class="muted" style="margin-top:6px;font-size:.76rem">Al guardarlo se recalculan todos los avisos de mantenimiento.</div>
       <div class="acts" style="justify-content:flex-end;margin-top:16px"><button id="cancelKmModal" class="btn-l" type="button">Cancelar</button><button class="btn-o" type="submit">Actualizar</button></div>
+    </form>
+  </div>
+</div>
+
+<div id="tireChangeModalBg" class="modal-bg hidden">
+  <div class="modal">
+    <div class="flex"><strong style="font-size:1.1rem">Cambio de neumático realizado</strong><button id="xTireChangeModal" class="btn-l" style="padding:3px 8px" type="button">X</button></div>
+    <div class="km-box">
+      <div class="lbl">NEUMÁTICO ACTUAL</div>
+      <div id="tcOldName" style="font-size:1.05rem;font-weight:700;margin-top:2px"></div>
+      <div id="tcOldMeta" class="muted" style="margin-top:2px"></div>
+    </div>
+    <form id="tireChangeForm">
+      <div class="field"><label for="tcKm">Km del coche al hacer el cambio *</label><input id="tcKm" class="km-input" type="number" min="0" required /></div>
+      <div class="field" style="margin-top:10px"><label for="tcCost">Coste del nuevo neumático (EUR) *</label><input id="tcCost" class="km-input" type="number" min="0" step="0.01" required /></div>
+      <div class="muted" style="margin-top:6px;font-size:.76rem">El neumático anterior se guardará con sus km recorridos y coste, y el nuevo empezará a contar desde estos km.</div>
+      <div class="acts" style="justify-content:flex-end;margin-top:16px"><button id="cancelTireChangeModal" class="btn-l" type="button">Cancelar</button><button class="btn-o" type="submit">Guardar cambio</button></div>
     </form>
   </div>
 </div>
@@ -498,6 +546,13 @@ const numVal=(v,fb=0)=>{
   const n=Number(s);
   return Number.isFinite(n)?n:fb;
 };
+
+let draftCarPhoto="";
+function setCarPhotoDraft(src,label=""){
+  draftCarPhoto=src||"";
+  const lbl=document.getElementById("cpFileName");
+  if(lbl)lbl.textContent=draftCarPhoto?(label||"Foto lista ("+kbFromDataUrl(draftCarPhoto)+")"):"Ninguna foto seleccionada";
+}
 
 let draftAlertPhoto="";
 function setAlertPhotoDraft(src){
@@ -684,7 +739,14 @@ function openPhotoModal(title,sub,src,note=""){
   document.getElementById("photoModalBg").classList.remove("hidden");
 }
 
+function triggerFileInput(inp){
+  if(!inp)return;
+  try{inp.value="";}catch(_){}
+  inp.click();
+}
+
 function processImageFile(file,maxW,quality,onReady){
+  if(!file)return;
   const r=new FileReader();
   r.onload=()=>{
     const img=new Image();
@@ -704,6 +766,11 @@ function processImageFile(file,maxW,quality,onReady){
       let q=quality, out=cv.toDataURL("image/jpeg",q);
       while(out.length>420000&&q>0.45){q=Number((q-0.1).toFixed(2));out=cv.toDataURL("image/jpeg",q);}
       onReady(out);
+    };
+    img.onerror=()=>{
+      if(typeof r.result==="string"&&r.result.startsWith("data:image/")){
+        onReady(r.result);
+      }
     };
     img.src=String(r.result);
   };
@@ -767,7 +834,7 @@ function goToAttentionPanel(){
 }
 
 const lCost=l=>(l.parts||[]).reduce((s,p)=>s+(Number(p.cantidad)||0)*(Number(p.precio)||0),0)+(Number(l.manoObra)||0);
-const cSpend=c=>(c.logs||[]).reduce((s,l)=>s+lCost(l),0)+(c.planTasks||[]).reduce((s,p)=>s+(p.current?lCost(p.current):0),0)+(c.tires||[]).reduce((s,t)=>s+Number(t.coste||0),0)+(c.hechos||[]).reduce((s,h)=>s+Number(h.coste||0),0);
+const cSpend=c=>(c.logs||[]).reduce((s,l)=>s+lCost(l),0)+(c.planTasks||[]).reduce((s,p)=>s+(p.current?lCost(p.current):0),0)+(c.tires||[]).reduce((s,t)=>s+Number(t.coste||0),0)+(c.tireHistory||[]).reduce((s,h)=>s+Number(h.coste||0),0)+(c.hechos||[]).reduce((s,h)=>s+Number(h.coste||0),0);
 
 function setSec(s){
   ["panel","coches","materiales"].forEach(k=>document.getElementById("sec-"+k).classList.toggle("hidden",k!==s));
@@ -802,32 +869,92 @@ function openKmModal(){
   document.getElementById("mNewKm").focus();
 }
 
+let changingTireTarget=null;
+function openTireChangeModal(t,c){
+  if(!canAddNewItem())return;
+  changingTireTarget={tire:t,car:c};
+  const label=[t.posicion,t.marca,t.modelo].filter(Boolean).join(" · ");
+  document.getElementById("tcOldName").textContent=label||"Neumático";
+  document.getElementById("tcOldMeta").textContent="Montado con "+kmf(t.kmMont)+" · Coste actual: "+eur(t.coste);
+  document.getElementById("tcKm").value=Math.max(Number(c.km)||0,Number(t.kmMont)||0);
+  document.getElementById("tcCost").value=Number(t.coste)||0;
+  document.getElementById("tireChangeModalBg").classList.remove("hidden");
+  document.getElementById("tcKm").focus();
+}
+function closeTireChangeModal(){
+  changingTireTarget=null;
+  document.getElementById("tireChangeModalBg").classList.add("hidden");
+}
+document.getElementById("xTireChangeModal").addEventListener("click",closeTireChangeModal);
+document.getElementById("cancelTireChangeModal").addEventListener("click",closeTireChangeModal);
+document.getElementById("tireChangeModalBg").addEventListener("click",e=>{if(e.target.id==="tireChangeModalBg")closeTireChangeModal();});
+document.getElementById("tireChangeForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!changingTireTarget)return;
+  const {tire:t,car:c}=changingTireTarget;
+  const kmCambio=Math.max(0,Number(document.getElementById("tcKm").value)||0);
+  const nuevoCoste=Math.max(0,Number(document.getElementById("tcCost").value)||0);
+  const kmDuracion=Math.max(0,kmCambio-Number(t.kmMont||0));
+  const fechaCambio=today();
+
+  if(!Array.isArray(c.tireHistory))c.tireHistory=[];
+  c.tireHistory.unshift({
+    id:"th"+Date.now()+"_"+Math.random().toString(36).slice(2,5),
+    posicion:t.posicion||"",
+    marca:t.marca,
+    modelo:t.modelo,
+    medida:t.medida||"",
+    fechaMont:t.fecha||"",
+    kmMont:Number(t.kmMont)||0,
+    fechaCambio,
+    kmCambio,
+    kmDuracion,
+    coste:Number(t.coste)||0,
+    notas:t.notas||""
+  });
+
+  t.fecha=fechaCambio;
+  t.kmMont=kmCambio;
+  t.coste=nuevoCoste;
+  if(kmCambio>(c.km||0))c.km=kmCambio;
+
+  closeTireChangeModal();
+  save();
+  toast("Cambio guardado ("+kmf(kmDuracion)+" recorridos). Nuevo neumático desde "+kmf(kmCambio)+".");
+});
+
 function addPart(p={}){
   const d=document.createElement("div");d.className="card";d.style.background="var(--sfs)";
   let partPhoto=p.photo||"";
-  d.innerHTML='<div class="g3"><div class="field"><label>Pieza</label><input class="pn" value="'+esc(p.nombre||"")+'"></div><div class="field"><label>Ref</label><input class="pr" value="'+esc(p.referencia||"")+'"></div><div class="field"><label>Dónde se compró</label><input class="pt" placeholder="Tienda, web, recambios..." value="'+esc(p.tienda||"")+'"></div><div class="field"><label>Unidades</label><input type="number" step="0.01" class="pq" value="'+(p.cantidad??1)+'"></div><div class="field"><label>Precio (EUR)</label><input type="number" step="0.01" class="pp" value="'+(p.precio??0)+'"></div><div class="field"><label>Foto pieza (opcional)</label><input type="file" accept="image/*" class="pf"></div></div><div class="pbox '+(partPhoto?"":"hidden")+'"><div class="doc-mini-row"><img src="'+partPhoto+'" alt="Pieza" class="doc-mini-thumb pthumb" title="Toca para ampliar" /><span class="muted" style="font-size:.76rem">Foto de pieza</span><button type="button" class="btn-del pclr" style="padding:3px 8px;font-size:.74rem">Quitar</button></div></div><div class="flex" style="margin-top:6px"><span class="muted">Sub: <strong class="ps">0 EUR</strong></span><button type="button" class="btn-del rm">Quitar</button></div>';
+  d.innerHTML='<div class="g3"><div class="field"><label>Pieza</label><input class="pn" value="'+esc(p.nombre||"")+'"></div><div class="field"><label>Ref</label><input class="pr" value="'+esc(p.referencia||"")+'"></div><div class="field"><label>Dónde se compró</label><input class="pt" placeholder="Tienda, web, recambios..." value="'+esc(p.tienda||"")+'"></div><div class="field"><label>Unidades</label><input type="number" step="0.01" class="pq" value="'+(p.cantidad??1)+'"></div><div class="field"><label>Precio (EUR)</label><input type="number" step="0.01" class="pp" value="'+(p.precio??0)+'"></div><div class="field"><label>Foto pieza (opcional)</label><div class="photo-pick-row"><button type="button" class="btn-l pcam" style="padding:5px 9px;font-size:.74rem">Hacer foto</button><button type="button" class="btn-l pgal" style="padding:5px 9px;font-size:.74rem">Elegir archivo</button></div><input type="file" accept="image/*" class="pf hidden"><input type="file" accept="image/*" capture="environment" class="pfcam hidden"></div></div><div class="pbox '+(partPhoto?"":"hidden")+'"><div class="doc-mini-row"><img src="'+partPhoto+'" alt="Pieza" class="doc-mini-thumb pthumb" title="Toca para ampliar" /><span class="muted" style="font-size:.76rem">Foto de pieza</span><button type="button" class="btn-del pclr" style="padding:3px 8px;font-size:.74rem">Quitar</button></div></div><div class="flex" style="margin-top:6px"><span class="muted">Sub: <strong class="ps">0 EUR</strong></span><button type="button" class="btn-del rm">Quitar</button></div>';
   const pBox=d.querySelector(".pbox");
   const pThumb=d.querySelector(".pthumb");
   const pFile=d.querySelector(".pf");
+  const pCamFile=d.querySelector(".pfcam");
   const setPPhoto=src=>{
     partPhoto=src||"";
     pThumb.src=partPhoto;
     pBox.classList.toggle("hidden",!partPhoto);
   };
   d._getPhoto=()=>partPhoto;
-  pFile.addEventListener("change",e=>{
+  const onPickPart=e=>{
     const f=e.target.files&&e.target.files[0];
     if(!f)return;
     processImageFile(f,960,0.72,photo=>{
       setPPhoto(photo);
-      toast("Foto de pieza lista");
+      toast("Foto de pieza guardada");
     });
-  });
+  };
+  d.querySelector(".pcam").addEventListener("click",()=>triggerFileInput(pCamFile));
+  d.querySelector(".pgal").addEventListener("click",()=>triggerFileInput(pFile));
+  pFile.addEventListener("change",onPickPart);
+  pCamFile.addEventListener("change",onPickPart);
   pThumb.addEventListener("click",()=>{
     if(partPhoto)openPhotoModal(d.querySelector(".pn").value.trim()||"Pieza",d.querySelector(".pr").value.trim()||"",partPhoto,"");
   });
   d.querySelector(".pclr").addEventListener("click",()=>{
     pFile.value="";
+    pCamFile.value="";
     setPPhoto("");
   });
   d.querySelectorAll(".pq,.pp,#lMano").forEach(i=>i.addEventListener("input",updTot));
@@ -859,6 +986,7 @@ function openLog(tipo,item=null,pt=null,mode="history"){
   setSec("coches");setSub(resolvedTipo==="Avería"?"averias":"mantenimiento");
   document.getElementById("logForm").reset();
   document.getElementById("lPhotoInp").value="";
+  document.getElementById("lCamInp").value="";
   setLogPhotoDraft(item&&item.photo?item.photo:"");
   const matchedPt=resolvedTipo==="Mantenimiento"?(pt||(item?findMatchedPlanTask(c,item.planTaskId,item.desc):null)):null;
   document.getElementById("lMode").value=mode;
@@ -1030,7 +1158,8 @@ function openTireForm(t=null){
   if(!t&&!canAddNewItem())return;
   document.getElementById("tireForm").reset();
   document.getElementById("tId").value=t?t.id:"";
-  document.getElementById("tireFormTitle").textContent=t?("Editar ruedas: "+t.marca+" "+t.modelo):"Añadir ruedas";
+  document.getElementById("tireFormTitle").textContent=t?("Editar neumático: "+[t.posicion,t.marca,t.modelo].filter(Boolean).join(" · ")):"Añadir neumático";
+  document.getElementById("tPos").value=t?t.posicion||"":"";
   document.getElementById("tMarca").value=t?t.marca:"";
   document.getElementById("tMod").value=t?t.modelo:"";
   document.getElementById("tMed").value=t?t.medida||"":"";
@@ -1342,16 +1471,31 @@ function render(){
   (c.tires||[]).forEach(t=>{
     const kmHechos=Math.max(0,Number(c.km||0)-Number(t.kmMont||0));
     const d=document.createElement("div");d.className="card";
-    d.innerHTML='<div class="flex"><div><strong>'+esc(t.marca)+' '+esc(t.modelo)+'</strong> '+(t.medida?'<span class="pill">'+esc(t.medida)+'</span>':'')+'<div class="muted">Montadas con fecha '+esc(fdt(t.fecha)||"sin fecha")+' y con '+kmf(t.kmMont)+'</div></div><div style="text-align:right"><div class="lbl">KM RECORRIDOS</div><strong>'+kmf(kmHechos)+'</strong><div class="muted">'+eur(t.coste)+'</div></div></div>'+(t.notas?'<div class="box-note"><strong>Notas / Rotaciones / Incidencias:</strong>\n'+esc(t.notas)+'</div>':'<div class="muted" style="margin-top:8px">Sin notas de rotaciones o incidencias todavía.</div>')+'<div class="acts" style="margin-top:10px"><button type="button" class="btn-l ed" style="padding:4px 9px;font-size:.76rem">Editar</button><button type="button" class="btn-del dl">Borrar</button></div>';
+    d.innerHTML='<div class="flex"><div><strong>'+esc(t.marca)+' '+esc(t.modelo)+'</strong> '+(t.posicion?'<span class="pill">'+esc(t.posicion)+'</span>':'')+(t.medida?'<span class="pill">'+esc(t.medida)+'</span>':'')+'<div class="muted">Montado el '+esc(fdt(t.fecha)||"sin fecha")+' · Desde '+kmf(t.kmMont)+'</div></div><div style="text-align:right"><div class="lbl">KM ACTUALES</div><strong>'+kmf(kmHechos)+'</strong><div class="muted">'+eur(t.coste)+'</div></div></div>'+(t.notas?'<div class="box-note"><strong>Notas / Rotaciones / Incidencias:</strong>\n'+esc(t.notas)+'</div>':'')+'<div class="flex" style="margin-top:10px"><div class="acts"><button type="button" class="btn-d chg">Cambio realizado</button></div><div class="acts"><button type="button" class="btn-l ed" style="padding:4px 9px;font-size:.76rem">Editar</button><button type="button" class="btn-del dl">Borrar</button></div></div>';
+    d.querySelector(".chg").addEventListener("click",()=>openTireChangeModal(t,c));
     d.querySelector(".ed").addEventListener("click",()=>openTireForm(t));
     d.querySelector(".dl").addEventListener("click",()=>{
-      pedirConfirmacionBorrado("Ruedas: "+t.marca+" "+t.modelo,()=>{
-        c.tires=c.tires.filter(x=>x.id!==t.id);save();toast("Ruedas borradas");
+      pedirConfirmacionBorrado("Neumático: "+[t.posicion,t.marca,t.modelo].filter(Boolean).join(" · "),()=>{
+        c.tires=c.tires.filter(x=>x.id!==t.id);save();toast("Neumático borrado");
       });
     });
     tL.appendChild(d);
   });
-  if(!tL.children.length)tL.innerHTML='<div class="empty">No hay ruedas registradas. Pulsa <strong>+ Añadir ruedas</strong> para registrar las que llevas montadas.</div>';
+  if(!tL.children.length)tL.innerHTML='<div class="empty">No hay neumáticos activos registrados. Pulsa <strong>+ Añadir neumático</strong> para añadir cada neumático por separado.</div>';
+
+  const thL=document.getElementById("tireHistList");thL.innerHTML="";
+  const tHist=Array.isArray(c.tireHistory)?c.tireHistory:[];
+  tHist.forEach(h=>{
+    const d=document.createElement("div");d.className="card";
+    d.innerHTML='<div class="flex"><div><strong>'+esc(h.marca)+' '+esc(h.modelo)+'</strong> '+(h.posicion?'<span class="pill">'+esc(h.posicion)+'</span>':'')+(h.medida?'<span class="pill">'+esc(h.medida)+'</span>':'')+'<div class="muted">Montado a los '+kmf(h.kmMont)+' ('+esc(fdt(h.fechaMont)||"-")+') · Cambiado a los '+kmf(h.kmCambio)+' ('+esc(fdt(h.fechaCambio)||"-")+')</div></div><div style="text-align:right"><div class="lbl">DURACIÓN</div><strong>'+kmf(h.kmDuracion)+'</strong><div class="muted">'+eur(h.coste)+'</div></div></div>'+(h.notas?'<div class="box-note">'+esc(h.notas)+'</div>':'')+'<div class="acts" style="margin-top:8px"><button type="button" class="btn-del dl-th">Borrar</button></div>';
+    d.querySelector(".dl-th").addEventListener("click",()=>{
+      pedirConfirmacionBorrado("Historial neumático: "+[h.posicion,h.marca,h.modelo].filter(Boolean).join(" · "),()=>{
+        c.tireHistory=(c.tireHistory||[]).filter(x=>x.id!==h.id);save();toast("Registro eliminado");
+      });
+    });
+    thL.appendChild(d);
+  });
+  if(!thL.children.length)thL.innerHTML='<div class="empty">Todavía no hay neumáticos sustituidos en el historial. Al pulsar <strong>Cambio realizado</strong> en un neumático activo aparecerá aquí con lo que duró y su coste.</div>';
 
   const aL=document.getElementById("aList");aL.innerHTML="";
   const sortedAvisos=(c.avisos||[]).slice().sort((a,b)=>{
@@ -1384,6 +1528,7 @@ function render(){
       document.getElementById("aCos").value=a.coste??"";
       document.getElementById("aNot").value=a.nota||"";
       document.getElementById("aPhotoInp").value="";
+      document.getElementById("aCamInp").value="";
       setAlertPhotoDraft(photoSrc);
       document.getElementById("alertCard").classList.remove("hidden");
     });
@@ -1482,32 +1627,45 @@ const openCarPhotoForm=()=>{
   if(!canAddNewItem())return;
   setSec("coches");setSub("resumen");
   document.getElementById("carPhotoForm").reset();
+  setCarPhotoDraft("");
   const fc=document.getElementById("carPhotoFormCard");
   fc.classList.remove("hidden");
   fc.scrollIntoView({behavior:"smooth",block:"nearest"});
-  setTimeout(()=>document.getElementById("cpPhotoInp").click(),80);
 };
 document.getElementById("openCarPhotoBtn").addEventListener("click",openCarPhotoForm);
 document.getElementById("qCarPhotoBtn").addEventListener("click",openCarPhotoForm);
-document.getElementById("cancelCarPhotoBtn").addEventListener("click",()=>document.getElementById("carPhotoFormCard").classList.add("hidden"));
+document.getElementById("cancelCarPhotoBtn").addEventListener("click",()=>{
+  setCarPhotoDraft("");
+  document.getElementById("carPhotoFormCard").classList.add("hidden");
+});
+const handleCarPhotoPick=e=>{
+  const f=e.target.files&&e.target.files[0];
+  if(!f)return;
+  processImageFile(f,960,0.72,photo=>{
+    setCarPhotoDraft(photo,f.name||"Foto lista");
+    toast("Foto del coche lista");
+  });
+};
+document.getElementById("cpCamBtn").addEventListener("click",()=>triggerFileInput(document.getElementById("cpCamInp")));
+document.getElementById("cpGalBtn").addEventListener("click",()=>triggerFileInput(document.getElementById("cpPhotoInp")));
+document.getElementById("cpCamInp").addEventListener("change",handleCarPhotoPick);
+document.getElementById("cpPhotoInp").addEventListener("change",handleCarPhotoPick);
 document.getElementById("carPhotoForm").addEventListener("submit",e=>{
   e.preventDefault();
   if(!canAddNewItem())return;
   const c=car();if(!c)return;
-  const f=document.getElementById("cpPhotoInp").files&&document.getElementById("cpPhotoInp").files[0];
-  if(!f){
-    showNoticeModal({title:"Falta la foto",tag:"CAMPO OBLIGATORIO",main:"Selecciona o haz una foto",sub:"Debes elegir una imagen antes de guardar."});
+  if(!draftCarPhoto){
+    showNoticeModal({title:"Falta la foto",tag:"CAMPO OBLIGATORIO",main:"Haz o elige una foto",sub:"Pulsa 'Hacer foto' o 'Elegir archivo' antes de guardar."});
     return;
   }
   const title=document.getElementById("cpTitle").value.trim();
   const cat=document.getElementById("cpCat").value;
   const note=document.getElementById("cpNote").value.trim();
-  processImageFile(f,960,0.72,photo=>{
-    if(!Array.isArray(c.carPhotos))c.carPhotos=[];
-    c.carPhotos.unshift({id:"ph"+Date.now(),title,cat,note,fecha:today(),km:c.km||0,photo});
-    document.getElementById("carPhotoFormCard").classList.add("hidden");
-    save();toast("Foto del coche guardada");
-  });
+  if(!Array.isArray(c.carPhotos))c.carPhotos=[];
+  c.carPhotos.unshift({id:"ph"+Date.now(),title,cat,note,fecha:today(),km:c.km||0,photo:draftCarPhoto});
+  setCarPhotoDraft("");
+  document.getElementById("carPhotoFormCard").classList.add("hidden");
+  save();toast("Foto del coche guardada");
 });
 
 function startNewCarForm(fromPanel=false){
@@ -1562,7 +1720,7 @@ document.getElementById("carForm").addEventListener("submit",e=>{
   }
   const d={alias:document.getElementById("cAlias").value.trim(),matricula:mat,vin,marca:document.getElementById("cMarca").value.trim(),modelo:document.getElementById("cModelo").value.trim(),ano:Number(document.getElementById("cAno").value)||"",combustible:document.getElementById("cComb").value,km:Number(document.getElementById("cKm").value)||0};
   if(id){const i=db.cars.findIndex(x=>x.id===id);if(i>-1)db.cars[i]=Object.assign({},db.cars[i],d);}
-  else{const nid="c"+Date.now();db.cars.push(Object.assign({id:nid,docsList:[],carPhotos:[],avisos:[],hechos:[],planTasks:[],logs:[],tires:[]},d));db.activeId=nid;}
+  else{const nid="c"+Date.now();db.cars.push(Object.assign({id:nid,docsList:[],carPhotos:[],avisos:[],hechos:[],planTasks:[],logs:[],tires:[],tireHistory:[]},d));db.activeId=nid;}
   document.getElementById("carFormCard").classList.add("hidden");save();toast("Vehículo guardado");
 });
 
@@ -1582,16 +1740,21 @@ document.getElementById("closeLogBtn").addEventListener("click",()=>{
 });
 document.getElementById("clearLogPhotoBtn").addEventListener("click",()=>{
   document.getElementById("lPhotoInp").value="";
+  document.getElementById("lCamInp").value="";
   setLogPhotoDraft("");
 });
-document.getElementById("lPhotoInp").addEventListener("change",e=>{
+const handleLogPhotoPick=e=>{
   const f=e.target.files&&e.target.files[0];
   if(!f)return;
   processImageFile(f,960,0.72,photo=>{
     setLogPhotoDraft(photo);
     toast("Foto lista para guardar");
   });
-});
+};
+document.getElementById("lCamBtn").addEventListener("click",()=>triggerFileInput(document.getElementById("lCamInp")));
+document.getElementById("lGalBtn").addEventListener("click",()=>triggerFileInput(document.getElementById("lPhotoInp")));
+document.getElementById("lCamInp").addEventListener("change",handleLogPhotoPick);
+document.getElementById("lPhotoInp").addEventListener("change",handleLogPhotoPick);
 document.getElementById("addPartBtn").addEventListener("click",()=>addPart());
 document.getElementById("lMano").addEventListener("input",updTot);
 document.getElementById("logForm").addEventListener("submit",e=>{
@@ -1633,7 +1796,7 @@ document.getElementById("ptForm").addEventListener("submit",e=>{
   if(!id&&!canAddNewItem())return;
   const d={nombre:document.getElementById("ptName").value.trim(),intervaloKm:Math.max(100,Number(document.getElementById("ptInt").value)||10000),ultimoKm:Number(document.getElementById("ptLast").value)||0,ultimaFecha:document.getElementById("ptDate").value};
   if(id){const i=c.planTasks.findIndex(x=>x.id===id);if(i>-1)c.planTasks[i]=Object.assign({},c.planTasks[i],d);}else c.planTasks.push(Object.assign({id:"p"+Date.now(),current:{fecha:d.ultimaFecha||today(),km:d.ultimoKm||c.km||0,taller:"",manoObra:0,photo:"",parts:[]}},d));
-  document.getElementById("ptCard").classList.add("hidden");save();toast("Tarea guardada");
+  document.getElementById("ptCard").classList.add("hidden");save();toast("Mantenimiento guardado");
 });
 
 document.getElementById("addTireBtn").addEventListener("click",()=>openTireForm(null));
@@ -1643,10 +1806,10 @@ document.getElementById("tireForm").addEventListener("submit",e=>{
   e.preventDefault();const c=car();if(!c)return;
   const id=document.getElementById("tId").value;
   if(!id&&!canAddNewItem())return;
-  const d={marca:document.getElementById("tMarca").value.trim(),modelo:document.getElementById("tMod").value.trim(),medida:document.getElementById("tMed").value.trim(),fecha:document.getElementById("tFec").value,kmMont:Number(document.getElementById("tKm").value)||0,coste:Number(document.getElementById("tCoste").value)||0,notas:document.getElementById("tNotas").value.trim(),activa:true};
+  const d={posicion:document.getElementById("tPos").value,marca:document.getElementById("tMarca").value.trim(),modelo:document.getElementById("tMod").value.trim(),medida:document.getElementById("tMed").value.trim(),fecha:document.getElementById("tFec").value,kmMont:Number(document.getElementById("tKm").value)||0,coste:Number(document.getElementById("tCoste").value)||0,notas:document.getElementById("tNotas").value.trim(),activa:true};
   if(!Array.isArray(c.tires))c.tires=[];
   if(id){const i=c.tires.findIndex(x=>x.id===id);if(i>-1)c.tires[i]=Object.assign({},c.tires[i],d);}else c.tires.push(Object.assign({id:"t"+Date.now()},d));
-  document.getElementById("tireCard").classList.add("hidden");save();toast(id?"Cambios en ruedas guardados":"Ruedas guardadas");
+  document.getElementById("tireCard").classList.add("hidden");save();toast(id?"Cambios en neumático guardados":"Neumático guardado");
 });
 
 document.getElementById("addAlertBtn").addEventListener("click",()=>{
@@ -1663,16 +1826,21 @@ document.getElementById("cancelAlertBtn").addEventListener("click",()=>{
 });
 document.getElementById("clearAlertPhotoBtn").addEventListener("click",()=>{
   document.getElementById("aPhotoInp").value="";
+  document.getElementById("aCamInp").value="";
   setAlertPhotoDraft("");
 });
-document.getElementById("aPhotoInp").addEventListener("change",e=>{
+const handleAlertPhotoPick=e=>{
   const f=e.target.files&&e.target.files[0];
   if(!f)return;
   processImageFile(f,960,0.72,photo=>{
     setAlertPhotoDraft(photo);
     toast("Foto lista para guardar");
   });
-});
+};
+document.getElementById("aCamBtn").addEventListener("click",()=>triggerFileInput(document.getElementById("aCamInp")));
+document.getElementById("aGalBtn").addEventListener("click",()=>triggerFileInput(document.getElementById("aPhotoInp")));
+document.getElementById("aCamInp").addEventListener("change",handleAlertPhotoPick);
+document.getElementById("aPhotoInp").addEventListener("change",handleAlertPhotoPick);
 document.getElementById("alertForm").addEventListener("submit",e=>{
   e.preventDefault();const c=car();if(!c)return;
   const id=document.getElementById("aId").value;
