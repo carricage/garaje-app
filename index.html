@@ -71,13 +71,15 @@ label{font-size:.78rem;font-weight:600;color:#3f3f46}
 input,select,textarea{width:100%;padding:8px 10px;border:1px solid #d4d4d8;border-radius:8px;font-size:.88rem;font-family:inherit;background:#fff;color:var(--tx)}
 .file-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:80}
+#photoModalBg{z-index:110}
+#delModalBg{z-index:120}
 .modal{width:100%;max-width:460px;background:#fff;border-radius:16px;padding:20px;box-shadow:0 20px 45px rgba(0,0,0,.22);max-height:92vh;overflow-y:auto}
 .modal-photo{width:100%;max-width:720px;background:#fff;border-radius:16px;padding:18px;box-shadow:0 20px 45px rgba(0,0,0,.28)}
 .doc-img-full{max-width:100%;max-height:72vh;border-radius:10px;display:block;margin:0 auto;object-fit:contain}
 .del-box{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:12px 14px;margin:12px 0}
 .km-box{background:var(--sfs);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin:12px 0}
 .muted{color:var(--mu);font-size:.82rem}.hidden{display:none!important}
-.toast{position:fixed;bottom:20px;right:20px;z-index:90;background:var(--sb);color:#fff;padding:9px 14px;border-radius:9px;font-size:.84rem;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast{position:fixed;bottom:20px;right:20px;z-index:140;background:var(--sb);color:#fff;padding:9px 14px;border-radius:9px;font-size:.84rem;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
 .lock-screen{position:fixed;inset:0;background:var(--sb);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
 .lock-card{width:100%;max-width:380px;background:#fff;border-radius:16px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
@@ -416,7 +418,7 @@ input,select,textarea{width:100%;padding:8px 10px;border:1px solid #d4d4d8;borde
   const GOOGLE_SCOPE = "https://www.googleapis.com/auth/drive.appdata";
   const LICENSE_FILE = "garaje_license_v21.json";
   const BACKUP_FILE = "garaje_backup_v21.json";
-  const PC_WEB_URL = "https://garaje.tu-dominio.com";
+  const PC_WEB_URL = "https://carricage.github.io/garaje-app/";
   const BACKUP_KEYS = ["GARAJE-KEY-2026-V1-FIXED", "GARAJE-KEY-LEGACY-2025"];
   const TIRE_POSITIONS = ["Delantero izquierdo", "Delantero derecho", "Trasero izquierdo", "Trasero derecho"];
   const HIST_LIMIT = 3;
@@ -911,6 +913,60 @@ input,select,textarea{width:100%;padding:8px 10px;border:1px solid #d4d4d8;borde
     return { text: parts.join(" · "), level, urgent, bars };
   }
 
+  const LANG_DICT = {
+    es: { panel:"Panel", cars:"Coches", parts:"Piezas utilizadas", mobParts:"Piezas", addCar:"+ Añadir coche", edit:"Editar", delete:"Eliminar", save:"Guardar", cancel:"Cancelar", updateKm:"Actualizar km", backup:"Copia cifrada", restore:"Restaurar", syncReset:"Sync / Reset", web:"Web", linkGoogle:"Vincular Google", localMode:"Modo local", tabSummary:"Resumen", tabMaint:"Mantenimientos", tabRepairs:"Averías", tabTires:"Ruedas", tabDocs:"Trámites", panelTitle:"Tu garaje, al día", panelSub:"Mantenimientos, averías y trámites de tus coches en un solo sitio.", yourCars:"Tus coches", alertsTitle:"Avisos próximos y vencidos" },
+    en: { panel:"Dashboard", cars:"Cars", parts:"Used parts", mobParts:"Parts", addCar:"+ Add car", edit:"Edit", delete:"Delete", save:"Save", cancel:"Cancel", updateKm:"Update km", backup:"Encrypted backup", restore:"Restore", syncReset:"Sync / Reset", web:"Web", linkGoogle:"Link Google", localMode:"Local mode", tabSummary:"Summary", tabMaint:"Maintenance", tabRepairs:"Repairs", tabTires:"Tires", tabDocs:"Documents", panelTitle:"Your garage, up to date", panelSub:"Maintenance, repairs, tires and documents in one place.", yourCars:"Your cars", alertsTitle:"Upcoming & overdue alerts" },
+    fr: { panel:"Tableau de bord", cars:"Véhicules", parts:"Pièces utilisées", mobParts:"Pièces", addCar:"+ Ajouter un véhicule", edit:"Modifier", delete:"Supprimer", save:"Enregistrer", cancel:"Annuler", updateKm:"Mettre à jour les km", backup:"Sauvegarde chiffrée", restore:"Restaurer", syncReset:"Sync / Reset", web:"Web", linkGoogle:"Associer Google", localMode:"Mode local", tabSummary:"Résumé", tabMaint:"Entretien", tabRepairs:"Réparations", tabTires:"Pneus", tabDocs:"Documents", panelTitle:"Votre garage à jour", panelSub:"Entretien, réparations, pneus et documents au même endroit.", yourCars:"Vos véhicules", alertsTitle:"Alertes proches et en retard" },
+    pt: { panel:"Painel", cars:"Veículos", parts:"Peças utilizadas", mobParts:"Peças", addCar:"+ Adicionar veículo", edit:"Editar", delete:"Eliminar", save:"Guardar", cancel:"Cancelar", updateKm:"Atualizar km", backup:"Cópia cifrada", restore:"Restaurar", syncReset:"Sync / Reset", web:"Web", linkGoogle:"Associar Google", localMode:"Modo local", tabSummary:"Resumo", tabMaint:"Manutenções", tabRepairs:"Reparações", tabTires:"Pneus", tabDocs:"Documentos", panelTitle:"A sua garagem em dia", panelSub:"Manutenções, reparações, pneus e documentos num só lugar.", yourCars:"Os seus veículos", alertsTitle:"Avisos próximos e vencidos" },
+    de: { panel:"Übersicht", cars:"Fahrzeuge", parts:"Verwendete Teile", mobParts:"Teile", addCar:"+ Fahrzeug hinzufügen", edit:"Bearbeiten", delete:"Löschen", save:"Speichern", cancel:"Abbrechen", updateKm:"Km aktualisieren", backup:"Verschlüsseltes Backup", restore:"Wiederherstellen", syncReset:"Sync / Reset", web:"Web", linkGoogle:"Google verknüpfen", localMode:"Lokaler Modus", tabSummary:"Übersicht", tabMaint:"Wartungen", tabRepairs:"Reparaturen", tabTires:"Reifen", tabDocs:"Dokumente", panelTitle:"Deine Garage auf dem Stand", panelSub:"Wartung, Reparaturen, Reifen und Unterlagen an einem Ort.", yourCars:"Deine Fahrzeuge", alertsTitle:"Anstehende & überfällige Hinweise" },
+    it: { panel:"Pannello", cars:"Veicoli", parts:"Ricambi usati", mobParts:"Ricambi", addCar:"+ Aggiungi veicolo", edit:"Modifica", delete:"Elimina", save:"Salva", cancel:"Annulla", updateKm:"Aggiorna km", backup:"Backup cifrato", restore:"Ripristina", syncReset:"Sync / Reset", web:"Web", linkGoogle:"Collega Google", localMode:"Modalità locale", tabSummary:"Riepilogo", tabMaint:"Manutenzioni", tabRepairs:"Riparazioni", tabTires:"Gomme", tabDocs:"Documenti", panelTitle:"Il tuo garage sempre aggiornato", panelSub:"Manutenzioni, riparazioni, gomme e documenti in un solo posto.", yourCars:"I tuoi veicoli", alertsTitle:"Avvisi in scadenza e scaduti" },
+    ar: { panel:"اللوحة", cars:"المركبات", parts:"القطع المستخدمة", mobParts:"القطع", addCar:"+ إضافة مركبة", edit:"تعديل", delete:"حذف", save:"حفظ", cancel:"إلغاء", updateKm:"تحديث الكيلومترات", backup:"نسخة مشفرة", restore:"استعادة", syncReset:"مزامنة / إعادة ضبط", web:"ويب", linkGoogle:"ربط Google", localMode:"الوضع المحلي", tabSummary:"الملخص", tabMaint:"الصيانة", tabRepairs:"الإصلاحات", tabTires:"الإطارات", tabDocs:"المستندات", panelTitle:"مرآبك محدّث دائماً", panelSub:"الصيانة والإصلاحات والإطارات والمستندات في مكان واحد.", yourCars:"مركباتك", alertsTitle:"تنبيهات قريبة ومنتهية" },
+    zh: { panel:"概览", cars:"车辆", parts:"已用配件", mobParts:"配件", addCar:"+ 添加车辆", edit:"编辑", delete:"删除", save:"保存", cancel:"取消", updateKm:"更新公里数", backup:"加密备份", restore:"恢复", syncReset:"同步 / 重置", web:"网页版", linkGoogle:"关联 Google", localMode:"本地模式", tabSummary:"摘要", tabMaint:"保养", tabRepairs:"维修", tabTires:"轮胎", tabDocs:"证件", panelTitle:"车库状态一目了然", panelSub:"保养、维修、轮胎与证件集中管理。", yourCars:"你的车辆", alertsTitle:"临近与逾期提醒" }
+  };
+
+  function applyLang8(){
+    const raw = String(db.lang || "es").toLowerCase();
+    const lang = LANG_DICT[raw] ? raw : (LANG_DICT[raw.split("-")[0]] ? raw.split("-")[0] : "es");
+    db.lang = lang;
+    const d = LANG_DICT[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    const sel = document.getElementById("langSel");
+    if (sel) sel.value = lang;
+    const sb = document.querySelectorAll(".sbtn");
+    if (sb[0]) sb[0].textContent = d.panel;
+    if (sb[1]) sb[1].textContent = d.cars;
+    if (sb[2]) sb[2].textContent = d.parts;
+    const mb = document.querySelectorAll(".mobnav button");
+    if (mb[0]) mb[0].textContent = d.panel;
+    if (mb[1]) mb[1].textContent = d.cars;
+    if (mb[2]) mb[2].textContent = d.mobParts;
+    const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setT("btnPanelAdd", d.addCar);
+    setT("btnNewCar", d.addCar);
+    setT("backPanelBtn", d.panel);
+    setT("btnEditCar", d.edit);
+    setT("btnDelCar", d.delete);
+    setT("btnOpenKm", d.updateKm);
+    setT("btnExpTop", d.backup);
+    setT("lblImpTop", d.restore);
+    setT("btnLicTop", d.syncReset);
+    setT("btnPcTop", d.web);
+    setT("btnLinkGoogleDiscreet", d.linkGoogle);
+    setT("btnSwitchLocalDiscreet", d.localMode);
+    const h1 = document.querySelector("#sec-panel .h1");
+    if (h1) h1.textContent = d.panelTitle;
+    const sub = document.querySelector("#sec-panel .sub");
+    if (sub) sub.textContent = d.panelSub;
+    const lbl = document.querySelector("#sec-panel .lbl");
+    if (lbl) lbl.textContent = d.panel.toUpperCase();
+    const st = document.querySelectorAll("#sec-panel .stitle");
+    if (st[0]) st[0].textContent = d.yourCars;
+    if (st[1]) st[1].textContent = d.alertsTitle;
+    const tm = { resumen:d.tabSummary, mantenimientos:d.tabMaint, averias:d.tabRepairs, ruedas:d.tabTires, tramites:d.tabDocs };
+    document.querySelectorAll(".tbtn").forEach(b => { if (tm[b.dataset.tab]) b.textContent = tm[b.dataset.tab]; });
+  }
+
   function render(){
     const googleMode = db.entryMode === "google" || Boolean(GARAJE_CLOUD.accessToken);
     const localMode = db.entryMode === "local" || GARAJE_CLOUD.offlineBypass;
@@ -950,7 +1006,7 @@ input,select,textarea{width:100%;padding:8px 10px;border:1px solid #d4d4d8;borde
         const st = getNextMntStatus(cur, m);
         const pTxt = Array.isArray(m.parts) && m.parts.length ? " · " + esc(m.parts.map(p => p.nombre).join(", ")) : "";
         const barsHtml = st.bars.length ? `<div class="mnt-prog">${st.bars.map(b => `<div class="mnt-bar-row"><div class="mnt-bar-lbl"><span>${esc(b.label)}</span><span>${b.pct}%</span></div><div class="mnt-track"><div class="mnt-fill ${b.level}" style="width:${b.pct}%"></div></div></div>`).join("")}</div>` : "";
-        return `<div class="card item-row"><div style="flex:1;min-width:220px"><strong>${esc(m.concept)}</strong> ${st.text ? badgeHtml(st.level) : ""}<div class="muted">${fmtDate(m.date)} · ${fmtNum(m.km)} km${pTxt}</div>${st.text ? `<div class="muted" style="margin-top:2px"><strong>${esc(st.text)}</strong></div>` : ""}${barsHtml}</div><div class="acts"><button class="btn-l" data-edit-m="${m.id}">Editar</button><button class="btn-del" data-del-m="${m.id}">Eliminar</button></div></div>`;
+        return `<div class="card item-row"><div style="flex:1;min-width:220px"><strong>${esc(m.concept)}</strong> ${st.text ? badgeHtml(st.level) : ""}<div class="muted">${fmtDate(m.date)} · ${fmtNum(m.km)} km${pTxt}</div>${st.text ? `<div class="muted" style="margin-top:2px"><strong>${esc(st.text)}</strong></div>` : ""}${barsHtml}</div><div class="acts"><button type="button" class="btn-l" data-edit-m="${m.id}">Editar</button><button type="button" class="btn-del" data-del-m="${m.id}">Eliminar</button></div></div>`;
       }).join("") + histToggleBtn("mnt", cur.mantenimientos.length) : `<div class="empty">Sin mantenimientos.</div>`;
       document.querySelectorAll("[data-edit-m]").forEach(b => b.onclick = () => {
         const m = cur.mantenimientos.find(x => x.id === b.dataset.editM); if (!m) return;
@@ -966,7 +1022,7 @@ input,select,textarea{width:100%;padding:8px 10px;border:1px solid #d4d4d8;borde
       document.getElementById("repList").innerHTML = cur.averias.length ? repShown.map(r => {
         const photos = getMediaPhotos(r);
         const partThumbs = Array.isArray(r.parts) ? r.parts.filter(p=>p?.photo) : [];
-        return `<div class="card item-row"><div><strong>${esc(r.concept)}</strong><div class="muted">${fmtDate(r.date)} · ${Number(r.cost||0).toFixed(2)} €</div>${photos.length?`<div class="acts">${photos.map(s=>`<img class="thumb rep-thumb" src="${s}">`).join("")}</div>`:""}${partThumbs.length?`<div class="acts" style="margin-top:4px">${partThumbs.map(p=>`<img class="doc-mini-thumb rep-pthumb" src="${p.photo}" title="${esc(p.nombre||"Pieza")}">`).join("")}</div>`:""}</div><div class="acts"><button class="btn-l" data-edit-r="${r.id}">Editar</button><button class="btn-del" data-del-r="${r.id}">Eliminar</button></div></div>`;
+        return `<div class="card item-row"><div><strong>${esc(r.concept)}</strong><div class="muted">${fmtDate(r.date)} · ${Number(r.cost||0).toFixed(2)} €</div>${photos.length?`<div class="acts">${photos.map(s=>`<img class="thumb rep-thumb" src="${s}">`).join("")}</div>`:""}${partThumbs.length?`<div class="acts" style="margin-top:4px">${partThumbs.map(p=>`<img class="doc-mini-thumb rep-pthumb" src="${p.photo}" title="${esc(p.nombre||"Pieza")}">`).join("")}</div>`:""}</div><div class="acts"><button type="button" class="btn-l" data-edit-r="${r.id}">Editar</button><button type="button" class="btn-del" data-del-r="${r.id}">Eliminar</button></div></div>`;
       }).join("") + histToggleBtn("rep", cur.averias.length) : `<div class="empty">Sin averías.</div>`;
       document.querySelectorAll("#repList .card").forEach((card, idx) => {
         const r = repShown[idx]; if (!r) return;
@@ -1034,7 +1090,7 @@ input,select,textarea{width:100%;padding:8px 10px;border:1px solid #d4d4d8;borde
       }
 
       const docShown = histExpanded.doc ? cur.tramites : cur.tramites.slice(0, HIST_LIMIT);
-      document.getElementById("docList").innerHTML = cur.tramites.length ? docShown.map(d=>{ const ev=evalDocAviso(d); const photos=getMediaPhotos(d); return `<div class="card item-row"><div><strong>${esc(d.type)}</strong> ${badgeHtml(ev.lv, ev.lbl)}<div class="muted">${d.due?fmtDate(d.due):"Sin fecha"}${d.notes?" · "+esc(d.notes):""}</div><div class="muted" style="margin-top:2px"><strong>${esc(ev.txt)}</strong></div>${photos.length?`<div class="acts">${photos.map(s=>`<img class="thumb doc-thumb" src="${s}">`).join("")}</div>`:""}</div><div class="acts"><button class="btn-l" data-edit-d="${d.id}">Editar</button><button class="btn-del" data-del-d="${d.id}">Eliminar</button></div></div>`; }).join("") + histToggleBtn("doc", cur.tramites.length) : `<div class="empty">Sin trámites.</div>`;
+      document.getElementById("docList").innerHTML = cur.tramites.length ? docShown.map(d=>{ const ev=evalDocAviso(d); const photos=getMediaPhotos(d); return `<div class="card item-row"><div><strong>${esc(d.type)}</strong> ${badgeHtml(ev.lv, ev.lbl)}<div class="muted">${d.due?fmtDate(d.due):"Sin fecha"}${d.notes?" · "+esc(d.notes):""}</div><div class="muted" style="margin-top:2px"><strong>${esc(ev.txt)}</strong></div>${photos.length?`<div class="acts">${photos.map(s=>`<img class="thumb doc-thumb" src="${s}">`).join("")}</div>`:""}</div><div class="acts"><button type="button" class="btn-l" data-edit-d="${d.id}">Editar</button><button type="button" class="btn-del" data-del-d="${d.id}">Eliminar</button></div></div>`; }).join("") + histToggleBtn("doc", cur.tramites.length) : `<div class="empty">Sin trámites.</div>`;
       document.querySelectorAll("#docList .card").forEach((card, idx) => {
         const d = docShown[idx]; if (!d) return;
         const photos = getMediaPhotos(d);
@@ -1059,122 +1115,22 @@ input,select,textarea{width:100%;padding:8px 10px;border:1px solid #d4d4d8;borde
       });
     }
     renderMaterialsSection();
+    applyLang8();
   }
 
-  const I18N = {
-    es: { panel: "Panel", cars: "Coches", parts: "Piezas utilizadas", mobParts: "Piezas", addCar: "+ Añadir coche", save: "Guardar", cancel: "Cancelar" },
-    en: { panel: "Dashboard", cars: "Cars", parts: "Used parts", mobParts: "Parts", addCar: "+ Add car", save: "Save", cancel: "Cancel" }
-  };
-  function applyLang(){
-    const lang = db.lang === "en" ? "en" : "es";
-    const t = I18N[lang];
-    document.documentElement.lang = lang;
-    const langSel = document.getElementById("langSel");
-    if (langSel) langSel.value = lang;
-    const sBtns = document.querySelectorAll(".sbtn");
-    if (sBtns[0]) sBtns[0].textContent = t.panel;
-    if (sBtns[1]) sBtns[1].textContent = t.cars;
-    if (sBtns[2]) sBtns[2].textContent = t.parts;
-    const mBtns = document.querySelectorAll(".mobnav button");
-    if (mBtns[0]) mBtns[0].textContent = t.panel;
-    if (mBtns[1]) mBtns[1].textContent = t.cars;
-    if (mBtns[2]) mBtns[2].textContent = t.mobParts;
-    const btnPanelAdd = document.getElementById("btnPanelAdd");
-    if (btnPanelAdd) btnPanelAdd.textContent = t.addCar;
-    const btnNewCar = document.getElementById("btnNewCar");
-    if (btnNewCar) btnNewCar.textContent = t.addCar;
-  }
   const langSelEl = document.getElementById("langSel");
   if (langSelEl) {
     langSelEl.addEventListener("change", () => {
-      db.lang = langSelEl.value === "en" ? "en" : "es";
-      applyLang();
+      db.lang = langSelEl.value;
+      applyLang8();
       save(false);
     });
   }
-  applyLang();
+
+  applyLang8();
   resetPartBuilders();
   if (!db.entryMode && !GARAJE_CLOUD.offlineBypass) document.getElementById("lockScreen").classList.remove("hidden");
   render();
-
-  const LANG_DICT = {
-    es: { panel:"Panel", cars:"Coches", parts:"Piezas utilizadas", mobParts:"Piezas", addCar:"+ Añadir coche", edit:"Editar", delete:"Eliminar", save:"Guardar", cancel:"Cancelar", updateKm:"Actualizar km", backup:"Copia cifrada", restore:"Restaurar", syncReset:"Sync / Reset", web:"Web", linkGoogle:"Vincular Google", localMode:"Modo local", tabSummary:"Resumen", tabMaint:"Mantenimientos", tabRepairs:"Averías", tabTires:"Ruedas", tabDocs:"Trámites", panelTitle:"Tu garaje, al día", panelSub:"Mantenimientos, averías y trámites de tus coches en un solo sitio.", yourCars:"Tus coches", alertsTitle:"Avisos próximos y vencidos" },
-    en: { panel:"Dashboard", cars:"Cars", parts:"Used parts", mobParts:"Parts", addCar:"+ Add car", edit:"Edit", delete:"Delete", save:"Save", cancel:"Cancel", updateKm:"Update km", backup:"Encrypted backup", restore:"Restore", syncReset:"Sync / Reset", web:"Web", linkGoogle:"Link Google", localMode:"Local mode", tabSummary:"Summary", tabMaint:"Maintenance", tabRepairs:"Repairs", tabTires:"Tires", tabDocs:"Documents", panelTitle:"Your garage, up to date", panelSub:"Maintenance, repairs, tires and documents in one place.", yourCars:"Your cars", alertsTitle:"Upcoming & overdue alerts" },
-    fr: { panel:"Tableau de bord", cars:"Véhicules", parts:"Pièces utilisées", mobParts:"Pièces", addCar:"+ Ajouter un véhicule", edit:"Modifier", delete:"Supprimer", save:"Enregistrer", cancel:"Annuler", updateKm:"Mettre à jour les km", backup:"Sauvegarde chiffrée", restore:"Restaurer", syncReset:"Sync / Reset", web:"Web", linkGoogle:"Associer Google", localMode:"Mode local", tabSummary:"Résumé", tabMaint:"Entretien", tabRepairs:"Réparations", tabTires:"Pneus", tabDocs:"Documents", panelTitle:"Votre garage à jour", panelSub:"Entretien, réparations, pneus et documents au même endroit.", yourCars:"Vos véhicules", alertsTitle:"Alertes proches et en retard" },
-    pt: { panel:"Painel", cars:"Veículos", parts:"Peças utilizadas", mobParts:"Peças", addCar:"+ Adicionar veículo", edit:"Editar", delete:"Eliminar", save:"Guardar", cancel:"Cancelar", updateKm:"Atualizar km", backup:"Cópia cifrada", restore:"Restaurar", syncReset:"Sync / Reset", web:"Web", linkGoogle:"Associar Google", localMode:"Modo local", tabSummary:"Resumo", tabMaint:"Manutenções", tabRepairs:"Reparações", tabTires:"Pneus", tabDocs:"Documentos", panelTitle:"A sua garagem em dia", panelSub:"Manutenções, reparações, pneus e documentos num só lugar.", yourCars:"Os seus veículos", alertsTitle:"Avisos próximos e vencidos" },
-    de: { panel:"Übersicht", cars:"Fahrzeuge", parts:"Verwendete Teile", mobParts:"Teile", addCar:"+ Fahrzeug hinzufügen", edit:"Bearbeiten", delete:"Löschen", save:"Speichern", cancel:"Abbrechen", updateKm:"Km aktualisieren", backup:"Verschlüsseltes Backup", restore:"Wiederherstellen", syncReset:"Sync / Reset", web:"Web", linkGoogle:"Google verknüpfen", localMode:"Lokaler Modus", tabSummary:"Übersicht", tabMaint:"Wartungen", tabRepairs:"Reparaturen", tabTires:"Reifen", tabDocs:"Dokumente", panelTitle:"Deine Garage auf dem Stand", panelSub:"Wartung, Reparaturen, Reifen und Unterlagen an einem Ort.", yourCars:"Deine Fahrzeuge", alertsTitle:"Anstehende & überfällige Hinweise" },
-    it: { panel:"Pannello", cars:"Veicoli", parts:"Ricambi usati", mobParts:"Ricambi", addCar:"+ Aggiungi veicolo", edit:"Modifica", delete:"Elimina", save:"Salva", cancel:"Annulla", updateKm:"Aggiorna km", backup:"Backup cifrato", restore:"Ripristina", syncReset:"Sync / Reset", web:"Web", linkGoogle:"Collega Google", localMode:"Modalità locale", tabSummary:"Riepilogo", tabMaint:"Manutenzioni", tabRepairs:"Riparazioni", tabTires:"Gomme", tabDocs:"Documenti", panelTitle:"Il tuo garage sempre aggiornato", panelSub:"Manutenzioni, riparazioni, gomme e documenti in un solo posto.", yourCars:"I tuoi veicoli", alertsTitle:"Avvisi in scadenza e scaduti" },
-    ar: { panel:"اللوحة", cars:"المركبات", parts:"القطع المستخدمة", mobParts:"القطع", addCar:"+ إضافة مركبة", edit:"تعديل", delete:"حذف", save:"حفظ", cancel:"إلغاء", updateKm:"تحديث الكيلومترات", backup:"نسخة مشفرة", restore:"استعادة", syncReset:"مزامنة / إعادة ضبط", web:"ويب", linkGoogle:"ربط Google", localMode:"الوضع المحلي", tabSummary:"الملخص", tabMaint:"الصيانة", tabRepairs:"الإصلاحات", tabTires:"الإطارات", tabDocs:"المستندات", panelTitle:"مرآبك محدّث دائماً", panelSub:"الصيانة والإصلاحات والإطارات والمستندات في مكان واحد.", yourCars:"مركباتك", alertsTitle:"تنبيهات قريبة ومنتهية" },
-    zh: { panel:"概览", cars:"车辆", parts:"已用配件", mobParts:"配件", addCar:"+ 添加车辆", edit:"编辑", delete:"删除", save:"保存", cancel:"取消", updateKm:"更新公里数", backup:"加密备份", restore:"恢复", syncReset:"同步 / 重置", web:"网页版", linkGoogle:"关联 Google", localMode:"本地模式", tabSummary:"摘要", tabMaint:"保养", tabRepairs:"维修", tabTires:"轮胎", tabDocs:"证件", panelTitle:"车库状态一目了然", panelSub:"保养、维修、轮胎与证件集中管理。", yourCars:"你的车辆", alertsTitle:"临近与逾期提醒" }
-  };
-
-  function applyLang8(){
-    const raw = String(db.lang || "es").toLowerCase();
-    const lang = LANG_DICT[raw] ? raw : (LANG_DICT[raw.split("-")[0]] ? raw.split("-")[0] : "es");
-    db.lang = lang;
-    const d = LANG_DICT[lang];
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    const sel = document.getElementById("langSel");
-    if (sel) sel.value = lang;
-    const sb = document.querySelectorAll(".sbtn");
-    if (sb[0]) sb[0].textContent = d.panel;
-    if (sb[1]) sb[1].textContent = d.cars;
-    if (sb[2]) sb[2].textContent = d.parts;
-    const mb = document.querySelectorAll(".mobnav button");
-    if (mb[0]) mb[0].textContent = d.panel;
-    if (mb[1]) mb[1].textContent = d.cars;
-    if (mb[2]) mb[2].textContent = d.mobParts;
-    const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-    setT("btnPanelAdd", d.addCar);
-    setT("btnNewCar", d.addCar);
-    setT("backPanelBtn", d.panel);
-    setT("btnEditCar", d.edit);
-    setT("btnDelCar", d.delete);
-    setT("btnOpenKm", d.updateKm);
-    setT("btnExpTop", d.backup);
-    setT("lblImpTop", d.restore);
-    setT("btnLicTop", d.syncReset);
-    setT("btnPcTop", d.web);
-    setT("btnLinkGoogleDiscreet", d.linkGoogle);
-    setT("btnSwitchLocalDiscreet", d.localMode);
-    const h1 = document.querySelector("#sec-panel .h1");
-    if (h1) h1.textContent = d.panelTitle;
-    const sub = document.querySelector("#sec-panel .sub");
-    if (sub) sub.textContent = d.panelSub;
-    const lbl = document.querySelector("#sec-panel .lbl");
-    if (lbl) lbl.textContent = d.panel.toUpperCase();
-    const st = document.querySelectorAll("#sec-panel .stitle");
-    if (st[0]) st[0].textContent = d.yourCars;
-    if (st[1]) st[1].textContent = d.alertsTitle;
-    const tm = { resumen:d.tabSummary, mantenimientos:d.tabMaint, averias:d.tabRepairs, ruedas:d.tabTires, tramites:d.tabDocs };
-    document.querySelectorAll(".tbtn").forEach(b => { if (tm[b.dataset.tab]) b.textContent = tm[b.dataset.tab]; });
-  }
-
-  // Wrap render() so every re-render keeps the chosen language
-  const _origRender = typeof render === "function" ? render : null;
-  if (_origRender) {
-    render = function(){
-      _origRender();
-      applyLang8();
-    };
-  }
-
-  // Override langSel change listener cleanly using cloneNode
-  const oldLangSel = document.getElementById("langSel");
-  if (oldLangSel) {
-    const freshSel = oldLangSel.cloneNode(true);
-    oldLangSel.parentNode.replaceChild(freshSel, oldLangSel);
-    freshSel.value = LANG_DICT[String(db.lang || "es").toLowerCase()] ? String(db.lang).toLowerCase() : "es";
-    freshSel.addEventListener("change", () => {
-      db.lang = freshSel.value;
-      db.updatedAt = new Date().toISOString();
-      try { localStorage.setItem(KEY, JSON.stringify(db)); } catch {}
-      applyLang8();
-    });
-  }
-  applyLang8();
-
 })();
 </script>
 </body>
