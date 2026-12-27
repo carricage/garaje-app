@@ -214,6 +214,9 @@ input,select,textarea{width:100%;padding:8px 10px;border:1px solid #d4d4d8;borde
               <div>
                 <h1 id="cTitle" class="h1" style="margin:0"></h1>
                 <div id="cMeta" class="sub"></div>
+                <div class="acts" style="margin-top:6px">
+                  <button id="btnCopyVin" class="btn-l hidden" style="padding:4px 9px;font-size:.75rem" type="button">Copiar VIN</button>
+                </div>
               </div>
               <div style="text-align:right">
                 <div class="lbl">Km actuales</div>
@@ -430,6 +433,27 @@ input,select,textarea{width:100%;padding:8px 10px;border:1px solid #d4d4d8;borde
   const toast = m => { const el = document.getElementById("toast"); el.textContent = m; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2000); };
   const fmtNum = n => Number(n || 0).toLocaleString("es-ES");
   const fmtDate = d => { if (!d) return ""; const dt = new Date(d + "T00:00:00"); return isNaN(dt) ? d : dt.toLocaleDateString("es-ES"); };
+
+  function copyVinText(vin){
+    const txt = String(vin || "").trim();
+    if (!txt) return;
+    const ok = () => toast("VIN copiado");
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(txt).then(ok).catch(() => copyVinFallback(txt, ok));
+    } else {
+      copyVinFallback(txt, ok);
+    }
+  }
+  function copyVinFallback(txt, ok){
+    const inp = document.createElement("input");
+    inp.value = txt;
+    inp.style.position = "fixed";
+    inp.style.opacity = "0";
+    document.body.appendChild(inp);
+    inp.select();
+    try { document.execCommand("copy"); ok(); } catch { toast("No se pudo copiar"); }
+    document.body.removeChild(inp);
+  }
 
   function histToggleBtn(key, total){
     if (total <= HIST_LIMIT) return "";
@@ -682,6 +706,11 @@ input,select,textarea{width:100%;padding:8px 10px;border:1px solid #d4d4d8;borde
   document.querySelectorAll(".tbtn").forEach(btn => btn.addEventListener("click", () => { activeTab = btn.dataset.tab; document.querySelectorAll(".tbtn").forEach(b => b.classList.toggle("active", b.dataset.tab===activeTab)); ["resumen","mantenimientos","averias","ruedas","tramites"].forEach(k => document.getElementById("tab-"+k).classList.toggle("hidden", k!==activeTab)); }));
   const currentCar = () => db.cars.find(c => c.id === db.activeId) || db.cars[0] || null;
 
+  document.getElementById("btnCopyVin").addEventListener("click", () => {
+    const cur = currentCar();
+    if (cur?.vin) copyVinText(cur.vin);
+  });
+
   let draftRepPhotos = [];
   let draftDocPhotos = [];
   function renderDraftPhotos(boxId, list, title, onRemove){
@@ -914,14 +943,14 @@ input,select,textarea{width:100%;padding:8px 10px;border:1px solid #d4d4d8;borde
   }
 
   const LANG_DICT = {
-    es: { panel:"Panel", cars:"Coches", parts:"Piezas utilizadas", mobParts:"Piezas", addCar:"+ Añadir coche", edit:"Editar", delete:"Eliminar", save:"Guardar", cancel:"Cancelar", updateKm:"Actualizar km", backup:"Copia cifrada", restore:"Restaurar", syncReset:"Sync / Reset", web:"Web", linkGoogle:"Vincular Google", localMode:"Modo local", tabSummary:"Resumen", tabMaint:"Mantenimientos", tabRepairs:"Averías", tabTires:"Ruedas", tabDocs:"Trámites", panelTitle:"Tu garaje, al día", panelSub:"Mantenimientos, averías y trámites de tus coches en un solo sitio.", yourCars:"Tus coches", alertsTitle:"Avisos próximos y vencidos" },
-    en: { panel:"Dashboard", cars:"Cars", parts:"Used parts", mobParts:"Parts", addCar:"+ Add car", edit:"Edit", delete:"Delete", save:"Save", cancel:"Cancel", updateKm:"Update km", backup:"Encrypted backup", restore:"Restore", syncReset:"Sync / Reset", web:"Web", linkGoogle:"Link Google", localMode:"Local mode", tabSummary:"Summary", tabMaint:"Maintenance", tabRepairs:"Repairs", tabTires:"Tires", tabDocs:"Documents", panelTitle:"Your garage, up to date", panelSub:"Maintenance, repairs, tires and documents in one place.", yourCars:"Your cars", alertsTitle:"Upcoming & overdue alerts" },
-    fr: { panel:"Tableau de bord", cars:"Véhicules", parts:"Pièces utilisées", mobParts:"Pièces", addCar:"+ Ajouter un véhicule", edit:"Modifier", delete:"Supprimer", save:"Enregistrer", cancel:"Annuler", updateKm:"Mettre à jour les km", backup:"Sauvegarde chiffrée", restore:"Restaurer", syncReset:"Sync / Reset", web:"Web", linkGoogle:"Associer Google", localMode:"Mode local", tabSummary:"Résumé", tabMaint:"Entretien", tabRepairs:"Réparations", tabTires:"Pneus", tabDocs:"Documents", panelTitle:"Votre garage à jour", panelSub:"Entretien, réparations, pneus et documents au même endroit.", yourCars:"Vos véhicules", alertsTitle:"Alertes proches et en retard" },
-    pt: { panel:"Painel", cars:"Veículos", parts:"Peças utilizadas", mobParts:"Peças", addCar:"+ Adicionar veículo", edit:"Editar", delete:"Eliminar", save:"Guardar", cancel:"Cancelar", updateKm:"Atualizar km", backup:"Cópia cifrada", restore:"Restaurar", syncReset:"Sync / Reset", web:"Web", linkGoogle:"Associar Google", localMode:"Modo local", tabSummary:"Resumo", tabMaint:"Manutenções", tabRepairs:"Reparações", tabTires:"Pneus", tabDocs:"Documentos", panelTitle:"A sua garagem em dia", panelSub:"Manutenções, reparações, pneus e documentos num só lugar.", yourCars:"Os seus veículos", alertsTitle:"Avisos próximos e vencidos" },
-    de: { panel:"Übersicht", cars:"Fahrzeuge", parts:"Verwendete Teile", mobParts:"Teile", addCar:"+ Fahrzeug hinzufügen", edit:"Bearbeiten", delete:"Löschen", save:"Speichern", cancel:"Abbrechen", updateKm:"Km aktualisieren", backup:"Verschlüsseltes Backup", restore:"Wiederherstellen", syncReset:"Sync / Reset", web:"Web", linkGoogle:"Google verknüpfen", localMode:"Lokaler Modus", tabSummary:"Übersicht", tabMaint:"Wartungen", tabRepairs:"Reparaturen", tabTires:"Reifen", tabDocs:"Dokumente", panelTitle:"Deine Garage auf dem Stand", panelSub:"Wartung, Reparaturen, Reifen und Unterlagen an einem Ort.", yourCars:"Deine Fahrzeuge", alertsTitle:"Anstehende & überfällige Hinweise" },
-    it: { panel:"Pannello", cars:"Veicoli", parts:"Ricambi usati", mobParts:"Ricambi", addCar:"+ Aggiungi veicolo", edit:"Modifica", delete:"Elimina", save:"Salva", cancel:"Annulla", updateKm:"Aggiorna km", backup:"Backup cifrato", restore:"Ripristina", syncReset:"Sync / Reset", web:"Web", linkGoogle:"Collega Google", localMode:"Modalità locale", tabSummary:"Riepilogo", tabMaint:"Manutenzioni", tabRepairs:"Riparazioni", tabTires:"Gomme", tabDocs:"Documenti", panelTitle:"Il tuo garage sempre aggiornato", panelSub:"Manutenzioni, riparazioni, gomme e documenti in un solo posto.", yourCars:"I tuoi veicoli", alertsTitle:"Avvisi in scadenza e scaduti" },
-    ar: { panel:"اللوحة", cars:"المركبات", parts:"القطع المستخدمة", mobParts:"القطع", addCar:"+ إضافة مركبة", edit:"تعديل", delete:"حذف", save:"حفظ", cancel:"إلغاء", updateKm:"تحديث الكيلومترات", backup:"نسخة مشفرة", restore:"استعادة", syncReset:"مزامنة / إعادة ضبط", web:"ويب", linkGoogle:"ربط Google", localMode:"الوضع المحلي", tabSummary:"الملخص", tabMaint:"الصيانة", tabRepairs:"الإصلاحات", tabTires:"الإطارات", tabDocs:"المستندات", panelTitle:"مرآبك محدّث دائماً", panelSub:"الصيانة والإصلاحات والإطارات والمستندات في مكان واحد.", yourCars:"مركباتك", alertsTitle:"تنبيهات قريبة ومنتهية" },
-    zh: { panel:"概览", cars:"车辆", parts:"已用配件", mobParts:"配件", addCar:"+ 添加车辆", edit:"编辑", delete:"删除", save:"保存", cancel:"取消", updateKm:"更新公里数", backup:"加密备份", restore:"恢复", syncReset:"同步 / 重置", web:"网页版", linkGoogle:"关联 Google", localMode:"本地模式", tabSummary:"摘要", tabMaint:"保养", tabRepairs:"维修", tabTires:"轮胎", tabDocs:"证件", panelTitle:"车库状态一目了然", panelSub:"保养、维修、轮胎与证件集中管理。", yourCars:"你的车辆", alertsTitle:"临近与逾期提醒" }
+    es: { panel:"Panel", cars:"Coches", parts:"Piezas utilizadas", mobParts:"Piezas", addCar:"+ Añadir coche", edit:"Editar", delete:"Eliminar", save:"Guardar", cancel:"Cancelar", updateKm:"Actualizar km", backup:"Copia cifrada", restore:"Restaurar", syncReset:"Sync / Reset", web:"Web", linkGoogle:"Vincular Google", localMode:"Modo local", tabSummary:"Resumen", tabMaint:"Mantenimientos", tabRepairs:"Averías", tabTires:"Ruedas", tabDocs:"Trámites", panelTitle:"Tu garaje, al día", panelSub:"Mantenimientos, averías y trámites de tus coches en un solo sitio.", yourCars:"Tus coches", alertsTitle:"Avisos próximos y vencidos", copyVin:"Copiar VIN" },
+    en: { panel:"Dashboard", cars:"Cars", parts:"Used parts", mobParts:"Parts", addCar:"+ Add car", edit:"Edit", delete:"Delete", save:"Save", cancel:"Cancel", updateKm:"Update km", backup:"Encrypted backup", restore:"Restore", syncReset:"Sync / Reset", web:"Web", linkGoogle:"Link Google", localMode:"Local mode", tabSummary:"Summary", tabMaint:"Maintenance", tabRepairs:"Repairs", tabTires:"Tires", tabDocs:"Documents", panelTitle:"Your garage, up to date", panelSub:"Maintenance, repairs, tires and documents in one place.", yourCars:"Your cars", alertsTitle:"Upcoming & overdue alerts", copyVin:"Copy VIN" },
+    fr: { panel:"Tableau de bord", cars:"Véhicules", parts:"Pièces utilisées", mobParts:"Pièces", addCar:"+ Ajouter un véhicule", edit:"Modifier", delete:"Supprimer", save:"Enregistrer", cancel:"Annuler", updateKm:"Mettre à jour les km", backup:"Sauvegarde chiffrée", restore:"Restaurer", syncReset:"Sync / Reset", web:"Web", linkGoogle:"Associer Google", localMode:"Mode local", tabSummary:"Résumé", tabMaint:"Entretien", tabRepairs:"Réparations", tabTires:"Pneus", tabDocs:"Documents", panelTitle:"Votre garage à jour", panelSub:"Entretien, réparations, pneus et documents au même endroit.", yourCars:"Vos véhicules", alertsTitle:"Alertes proches et en retard", copyVin:"Copier le VIN" },
+    pt: { panel:"Painel", cars:"Veículos", parts:"Peças utilizadas", mobParts:"Peças", addCar:"+ Adicionar veículo", edit:"Editar", delete:"Eliminar", save:"Guardar", cancel:"Cancelar", updateKm:"Atualizar km", backup:"Cópia cifrada", restore:"Restaurar", syncReset:"Sync / Reset", web:"Web", linkGoogle:"Associar Google", localMode:"Modo local", tabSummary:"Resumo", tabMaint:"Manutenções", tabRepairs:"Reparações", tabTires:"Pneus", tabDocs:"Documentos", panelTitle:"A sua garagem em dia", panelSub:"Manutenções, reparações, pneus e documentos num só lugar.", yourCars:"Os seus veículos", alertsTitle:"Avisos próximos e vencidos", copyVin:"Copiar VIN" },
+    de: { panel:"Übersicht", cars:"Fahrzeuge", parts:"Verwendete Teile", mobParts:"Teile", addCar:"+ Fahrzeug hinzufügen", edit:"Bearbeiten", delete:"Löschen", save:"Speichern", cancel:"Abbrechen", updateKm:"Km aktualisieren", backup:"Verschlüsseltes Backup", restore:"Wiederherstellen", syncReset:"Sync / Reset", web:"Web", linkGoogle:"Google verknüpfen", localMode:"Lokaler Modus", tabSummary:"Übersicht", tabMaint:"Wartungen", tabRepairs:"Reparaturen", tabTires:"Reifen", tabDocs:"Dokumente", panelTitle:"Deine Garage auf dem Stand", panelSub:"Wartung, Reparaturen, Reifen und Unterlagen an einem Ort.", yourCars:"Deine Fahrzeuge", alertsTitle:"Anstehende & überfällige Hinweise", copyVin:"VIN kopieren" },
+    it: { panel:"Pannello", cars:"Veicoli", parts:"Ricambi usati", mobParts:"Ricambi", addCar:"+ Aggiungi veicolo", edit:"Modifica", delete:"Elimina", save:"Salva", cancel:"Annulla", updateKm:"Aggiorna km", backup:"Backup cifrato", restore:"Ripristina", syncReset:"Sync / Reset", web:"Web", linkGoogle:"Collega Google", localMode:"Modalità locale", tabSummary:"Riepilogo", tabMaint:"Manutenzioni", tabRepairs:"Riparazioni", tabTires:"Gomme", tabDocs:"Documenti", panelTitle:"Il tuo garage sempre aggiornato", panelSub:"Manutenzioni, riparazioni, gomme e documenti in un solo posto.", yourCars:"I tuoi veicoli", alertsTitle:"Avvisi in scadenza e scaduti", copyVin:"Copia VIN" },
+    ar: { panel:"اللوحة", cars:"المركبات", parts:"القطع المستخدمة", mobParts:"القطع", addCar:"+ إضافة مركبة", edit:"تعديل", delete:"حذف", save:"حفظ", cancel:"إلغاء", updateKm:"تحديث الكيلومترات", backup:"نسخة مشفرة", restore:"استعادة", syncReset:"مزامنة / إعادة ضبط", web:"ويب", linkGoogle:"ربط Google", localMode:"الوضع المحلي", tabSummary:"الملخص", tabMaint:"الصيانة", tabRepairs:"الإصلاحات", tabTires:"الإطارات", tabDocs:"المستندات", panelTitle:"مرآبك محدّث دائماً", panelSub:"الصيانة والإصلاحات والإطارات والمستندات في مكان واحد.", yourCars:"مركباتك", alertsTitle:"تنبيهات قريبة ومنتهية", copyVin:"نسخ VIN" },
+    zh: { panel:"概览", cars:"车辆", parts:"已用配件", mobParts:"配件", addCar:"+ 添加车辆", edit:"编辑", delete:"删除", save:"保存", cancel:"取消", updateKm:"更新公里数", backup:"加密备份", restore:"恢复", syncReset:"同步 / 重置", web:"网页版", linkGoogle:"关联 Google", localMode:"本地模式", tabSummary:"摘要", tabMaint:"保养", tabRepairs:"维修", tabTires:"轮胎", tabDocs:"证件", panelTitle:"车库状态一目了然", panelSub:"保养、维修、轮胎与证件集中管理。", yourCars:"你的车辆", alertsTitle:"临近与逾期提醒", copyVin:"复制 VIN" }
   };
 
   function applyLang8(){
@@ -954,6 +983,7 @@ input,select,textarea{width:100%;padding:8px 10px;border:1px solid #d4d4d8;borde
     setT("btnPcTop", d.web);
     setT("btnLinkGoogleDiscreet", d.linkGoogle);
     setT("btnSwitchLocalDiscreet", d.localMode);
+    setT("btnCopyVin", d.copyVin);
     const h1 = document.querySelector("#sec-panel .h1");
     if (h1) h1.textContent = d.panelTitle;
     const sub = document.querySelector("#sec-panel .sub");
@@ -995,6 +1025,7 @@ input,select,textarea{width:100%;padding:8px 10px;border:1px solid #d4d4d8;borde
     if (cur) {
       document.getElementById("cTitle").textContent = cur.alias;
       document.getElementById("cMeta").textContent = `${cur.marca} ${cur.modelo} · ${cur.matricula}${cur.vin?" · VIN "+cur.vin:""}`;
+      document.getElementById("btnCopyVin").classList.toggle("hidden", !String(cur.vin || "").trim());
       document.getElementById("bigKm").textContent = `${fmtNum(cur.km)} km`;
       const spend = (cur.averias||[]).reduce((a,r)=>a+Number(r.cost||0),0);
       document.getElementById("cSummaryStats").innerHTML = `<div class="stat"><div class="lbl">Mantenimientos</div><div class="val">${cur.mantenimientos.length}</div></div><div class="stat"><div class="lbl">Averías</div><div class="val">${cur.averias.length}</div></div><div class="stat"><div class="lbl">Coste averías</div><div class="val">${spend.toFixed(2)} €</div></div>`;
